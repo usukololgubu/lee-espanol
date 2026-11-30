@@ -1,0 +1,1206 @@
+# enrichment.toml -- story 26 tres-por-ciento
+
+# --- NEW WORDS ---
+
+[words.andrade]
+tr = "Andrade — фамилия Валерии"
+pos = "имя"
+
+[words.ascensor]
+tr = "лифт (здесь: космический лифт)"
+pos = "сущ."
+lemma = "el ascensor"
+grammar = """
+**el ascensor** — сущ. *м. р.*, оканчивается на `-or`.
+"""
+
+[words.autora]
+tr = "автор (женщина)"
+pos = "сущ."
+lemma = "la autora"
+grammar = """
+**la autora** — *ж. р.* от **el autor**: `autor` → `autor[[a]]`.
+"""
+
+[words.baila]
+tr = "(он/она) танцует; здесь: колеблется"
+pos = "глаг."
+lemma = "bailar"
+grammar = """
+**baila** — *presente*, 3 л. ед. ч., от **bailar** («танцевать»).
+
+`bail·[[ar]]` → `bail·[[a]]`.
+
+Здесь образно: кабель «танцует» = колеблется.
+"""
+
+[words.bailar]
+tr = "танцевать; колебаться"
+pos = "глаг."
+lemma = "bailar"
+grammar = """
+**bailar** — *infinitivo*. В `va a bailar` — ближайшее будущее: «будет колебаться».
+"""
+
+[words.cabina]
+tr = "кабина"
+pos = "сущ."
+lemma = "la cabina"
+
+[words.cabinas]
+tr = "кабины"
+pos = "сущ."
+lemma = "la cabina"
+grammar = """
+**cabinas** — мн. ч. от **la cabina**: `cabina` → `cabina[[s]]`.
+"""
+
+[words.cable]
+tr = "кабель, трос"
+pos = "сущ."
+lemma = "el cable"
+grammar = """
+**el cable** — сущ. *м. р.*, оканчивается на `-e`.
+"""
+
+[words.cartas]
+tr = "письма"
+pos = "сущ."
+lemma = "la carta"
+grammar = """
+**cartas** — мн. ч. от **la carta**: `carta` → `carta[[s]]`.
+"""
+
+[words.clara]
+tr = "ясная, чёткая"
+pos = "прил."
+lemma = "claro"
+grammar = """
+**clara** — *ж. р., ед. ч.* от **claro**; согласуется с **la página**.
+"""
+
+[words.color]
+tr = "цвет"
+pos = "сущ."
+lemma = "el color"
+grammar = """
+**el color** — сущ. *м. р.*, как почти все на `-or`.
+"""
+
+[words.cuerda]
+tr = "струна; верёвка"
+pos = "сущ."
+lemma = "la cuerda"
+grammar = """
+**la cuerda de guitarra** — «гитарная струна».
+"""
+
+[words.ecuador]
+tr = "Эквадор — страна, где стоит космический лифт"
+pos = "имя"
+
+[words."extraño"]
+tr = "странный"
+pos = "прил."
+lemma = "extraño"
+grammar = """
+**extraño** — *м. р., ед. ч.*; согласуется с **un trabajo**.
+"""
+
+[words.golpe]
+tr = "удар"
+pos = "сущ."
+lemma = "el golpe"
+grammar = """
+**de golpe** — «резко, внезапно» (букв. «ударом»).
+"""
+
+[words.guardia]
+tr = "дежурство, караул"
+pos = "сущ."
+lemma = "la guardia"
+grammar = """
+**de guardia** — «дежурный, на дежурстве»: `ingeniera de guardia` = «дежурный инженер».
+"""
+
+[words.guitarra]
+tr = "гитара"
+pos = "сущ."
+lemma = "la guitarra"
+
+[words.ingeniera]
+tr = "инженер (женщина)"
+pos = "сущ."
+lemma = "la ingeniera"
+grammar = """
+**la ingeniera** — *ж. р.* от **el ingeniero**: `ingenier·[[o]]` → `ingenier·[[a]]`.
+"""
+
+[words."kilómetro"]
+tr = "километр"
+pos = "сущ."
+lemma = "el kilómetro"
+
+[words.llamada]
+tr = "звонок"
+pos = "сущ."
+lemma = "la llamada"
+grammar = """
+**la llamada** — сущ. *ж. р.* от **llamar** («звонить»).
+
+`a la quinta llamada` = «на пятый звонок».
+"""
+
+[words.llevar]
+tr = "везти, нести"
+pos = "глаг."
+lemma = "llevar"
+grammar = """
+**llevar** — *infinitivo*. В `va a llevar` — ближайшее будущее: «повезёт».
+"""
+
+[words.manual]
+tr = "руководство, инструкция"
+pos = "сущ."
+lemma = "el manual"
+grammar = """
+**el manual** — сущ. *м. р.* (не путать с прил. «ручной»).
+"""
+
+[words.minuto]
+tr = "минута"
+pos = "сущ."
+lemma = "el minuto"
+
+[words.mora]
+tr = "Mora — фамилия начальника Валерии"
+pos = "имя"
+
+[words."página"]
+tr = "страница"
+pos = "сущ."
+lemma = "la página"
+grammar = """
+**la página** — сущ. *ж. р.*
+
+*Исключение-обратное:* оканчивается на `-a`, как обычно, но слово на `-gina` легко принять за мужское — оно женского рода.
+"""
+
+[words.pared]
+tr = "стена"
+pos = "сущ."
+lemma = "la pared"
+grammar = """
+**la pared** — сущ. *ж. р.* (оканчивается на `-d`, род надо запомнить).
+"""
+
+[words.quinta]
+tr = "пятая"
+pos = "прил."
+lemma = "quinto"
+grammar = """
+**quinta** — порядковое числительное, *ж. р.* от **quinto** («пятый»); согласуется с **la llamada**.
+"""
+
+[words.quito]
+tr = "Кито — столица Эквадора"
+pos = "имя"
+
+[words."sanción"]
+tr = "штраф, взыскание"
+pos = "сущ."
+lemma = "la sanción"
+grammar = """
+**la sanción** — сущ. *ж. р.*; слова на `-ción` всегда женского рода.
+"""
+
+[words.suben]
+tr = "(они) поднимаются"
+pos = "глаг."
+lemma = "subir"
+grammar = """
+**suben** — *presente*, 3 л. мн. ч., от **subir** («подниматься»).
+
+`sub·[[ir]]` → `sub·[[en]]`.
+
+`suben cabinas` — «поднимаются кабины» (подлежащее после глагола).
+"""
+
+[words.tienes]
+tr = "(ты) имеешь; (тебе) … лет"
+pos = "глаг."
+lemma = "tener"
+grammar = """
+**tienes** — *presente*, 2 л. ед. ч., от **tener**.
+
+*Чередование:* `t[[e]]ner → t[[ie]]nes` (e → ie).
+
+Возраст: `tienes veintiséis` = «тебе двадцать шесть».
+"""
+
+[words."tú"]
+tr = "ты"
+pos = "мест."
+lemma = "tú"
+
+[words.valeria]
+tr = "Валерия — инженер по тросу"
+pos = "имя"
+
+[words."veintiséis"]
+tr = "двадцать шесть"
+pos = "числ."
+lemma = "veintiséis"
+grammar = """
+**veintiséis** — слитное написание `veinti·` + `seis` (20 + 6). Числа 21–29 пишутся одним словом.
+"""
+
+[words.velocidad]
+tr = "скорость"
+pos = "сущ."
+lemma = "la velocidad"
+grammar = """
+**la velocidad** — сущ. *ж. р.*; слова на `-dad` женского рода.
+"""
+
+[words."vibración"]
+tr = "вибрация"
+pos = "сущ."
+lemma = "la vibración"
+grammar = """
+**la vibración** — сущ. *ж. р.*; слова на `-ción` женского рода.
+"""
+
+
+# --- PREFILLED WORDS (from earlier stories -- verify sense in context) ---
+
+[words.a]  # from 25-un-litro
+tr = "к, в, на (предлог); (винит. падеж лица)"
+pos = "предл."
+
+[words.abre]  # from 24-treinta-y-una-veces
+tr = "(он/она) открывает; открой!"
+pos = "глаг."
+lemma = "abrir"
+grammar = """
+**abre** — форма от **abrir**.
+
+*Presente* 3 л. ед.: `abr·[[e]]`. Здесь: `Julián abre los ojos` — «Хулиан открывает глаза».
+"""
+
+[words.al]  # from 19-la-boveda
+tr = "= a + el («к …»)"
+pos = "предл."
+grammar = """
+**al** — слияние `a` + `el`.
+
+Обязательное сокращение: `a el` → **al**.
+"""
+
+[words.alerta]  # from 18-la-carga
+tr = "тревога, предупреждение"
+pos = "сущ."
+lemma = "la alerta"
+
+[words."años"]  # from 25-un-litro
+tr = "годы, лет"
+pos = "сущ."
+lemma = "el año"
+
+[words.arriba]  # from 16-la-nube
+tr = "наверху"
+pos = "нар."
+lemma = "arriba"
+
+[words.baja]  # from 16-la-nube; sense fixed
+tr = "(она) опускается, снижается"
+pos = "глаг."
+lemma = "bajar"
+grammar = """
+**baja** — *presente*, 3 л. ед. ч., от **bajar** («опускаться»).
+
+`baj·[[ar]]` → `baj·[[a]]`.
+"""
+
+[words.base]  # from 16-la-nube
+tr = "база"
+pos = "сущ."
+lemma = "la base"
+
+[words.cambia]  # from 16-la-nube
+tr = "(оно) меняется"
+pos = "глаг."
+lemma = "cambiar"
+grammar = """
+**cambia** — *presente*, 3 л. ед. ч., от **cambiar** ("менять(ся)").
+
+`cambi·[[ar]]` → `cambi·[[a]]`.
+"""
+
+[words.carga]  # from 20-la-orden
+tr = "груз"
+pos = "сущ."
+lemma = "la carga"
+
+[words.cerca]  # from 18-la-carga
+tr = "близко, рядом"
+pos = "нар."
+
+[words.ceres]  # from 23-el-faro-que-no-se-apago
+tr = "Церера — карликовая планета (здесь: порт на ней)"
+pos = "имя"
+
+[words.ciento]  # from 24-treinta-y-una-veces
+tr = "сто"
+pos = "числ."
+lemma = "ciento"
+
+[words.como]  # from 23-el-faro-que-no-se-apago
+tr = "как, словно"
+pos = "союз"
+lemma = "como"
+
+[words.con]  # from 25-un-litro
+tr = "с"
+pos = "предл."
+
+[words.contesta]  # from 23-el-faro-que-no-se-apago
+tr = "(она) отвечает"
+pos = "глаг."
+lemma = "contestar"
+grammar = """
+**contesta** — *presente*, 3 л. ед. ч., от **contestar** ("отвечать").
+
+`contest·[[ar]]` → `contest·[[a]]`.
+"""
+
+[words.cuarenta]  # from 22-el-primer-dormido
+tr = "сорок"
+pos = "числ."
+
+[words.de]  # from 25-un-litro
+tr = "из, от, о (родит. падеж)"
+pos = "предл."
+
+[words.del]  # from 25-un-litro
+tr = "из/от (de + el)"
+pos = "предл."
+grammar = """
+**del** = **de** + **el** (слияние предлога с артиклем м. р.). `la médica del puerto` = «врач порта».
+"""
+
+[words."después"]  # from 24-treinta-y-una-veces
+tr = "потом, после"
+pos = "нар."
+lemma = "después"
+
+[words."día"]  # from 25-un-litro
+tr = "день"
+pos = "сущ."
+lemma = "el día"
+grammar = """
+**el día** — сущ. *м. р.* *Исключение:* оканчивается на `-a`, но мужского рода (как **el problema**, **el planeta**).
+"""
+
+[words.dice]  # from 25-un-litro
+tr = "(он/она) говорит, произносит"
+pos = "глаг."
+lemma = "decir"
+grammar = """
+**dice** — *presente*, 3 л. ед. ч., от **decir** («говорить, сказать»).
+
+*Неправильный:* `d[[i]]go · d[[i]]ces · d[[i]]ce …`.
+"""
+
+[words.dos]  # from 25-un-litro
+tr = "два"
+pos = "числ."
+
+[words.duerme]  # from 24-treinta-y-una-veces
+tr = "(он/она) спит"
+pos = "глаг."
+lemma = "dormir"
+grammar = """
+**duerme** — *presente*, 3 л. ед. ч., от **dormir** («спать»).
+
+*Чередование в корне:* `d[[o]]rmir → d[[ue]]rme` (o → ue под ударением).
+"""
+
+[words.duermen]  # from 18-la-carga
+tr = "(они) спят"
+pos = "глаг."
+lemma = "dormir"
+grammar = """
+**duermen** — *presente*, 3 л. мн. ч., от **dormir**.
+
+*Чередование* (o → ue): `d[[o]]rmir → d[[ue]]rmen`.
+"""
+
+[words.el]  # from 25-un-litro
+tr = "(артикль м. р.)"
+pos = "арт."
+
+[words."él"]  # from 25-un-litro
+tr = "он"
+pos = "мест."
+lemma = "él"
+grammar = """
+**él** (с ударением) = «он».
+
+Сравни: **el** (без ударения) = артикль.
+"""
+
+[words.ella]  # from 25-un-litro
+tr = "она"
+pos = "мест."
+
+[words.en]  # from 25-un-litro
+tr = "в, на"
+pos = "предл."
+
+[words.entonces]  # from 17-el-permiso
+tr = "тогда"
+pos = "нар."
+grammar = """
+**desde entonces** — «с тех пор».
+"""
+
+[words.es]  # from 25-un-litro
+tr = "(он/она) есть, является"
+pos = "глаг."
+lemma = "ser"
+grammar = """
+**es** — *presente*, 3 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+"""
+
+[words.escribe]  # from 24-treinta-y-una-veces
+tr = "(она) пишет"
+pos = "глаг."
+lemma = "escribir"
+grammar = """
+**escribe** — *presente*, 3 л. ед. ч., от **escribir** ("писать").
+
+`escrib·[[ir]]` → `escrib·[[e]]`.
+"""
+
+[words.espacio]  # from 22-el-primer-dormido
+tr = "место; пространство"
+pos = "сущ."
+lemma = "el espacio"
+grammar = """
+**el espacio** — здесь «место»: `no tienen espacio` = «(в них) нет места».
+
+В других текстах чаще «космос, пространство».
+"""
+
+[words.esta]  # from 22-el-primer-dormido
+tr = "эта"
+pos = "опр."
+lemma = "este"
+
+[words."está"]  # from 24-treinta-y-una-veces
+tr = "(он/она) находится, есть"
+pos = "глаг."
+lemma = "estar"
+grammar = """
+**está** — *presente*, 3 л. ед. ч., от **estar** («быть, находиться»).
+
+*Неправильный* + ударение: `estoy · estás · está · estamos · estáis · están`.
+
+`tu mundo ya no está` = «твоего мира больше нет».
+"""
+
+[words."estación"]  # from 20-la-orden
+tr = "станция"
+pos = "сущ."
+lemma = "la estación"
+
+[words.hasta]  # from 23-el-faro-que-no-se-apago
+tr = "до (предел)"
+pos = "предл."
+lemma = "hasta"
+
+[words.hay]  # from 25-un-litro
+tr = "есть, имеется"
+pos = "глаг."
+lemma = "haber"
+grammar = """
+**hay** — безличная форма от **haber** («есть, имеется»).
+
+`hay treinta y nueve camas más` = «есть ещё тридцать девять кроватей».
+"""
+
+[words.informe]  # from 24-treinta-y-una-veces
+tr = "отчёт, рапорт"
+pos = "сущ."
+lemma = "el informe"
+grammar = """
+**el informe** — сущ. *м. р.*, хотя оканчивается на `-e`.
+"""
+
+[words.jefe]  # from 17-el-permiso
+tr = "начальник"
+pos = "сущ."
+lemma = "el jefe"
+
+[words."kilómetros"]  # from 14-orquideas-vega
+tr = "километры"
+pos = "сущ."
+lemma = "el kilómetro"
+
+[words.la]  # from 25-un-litro
+tr = "(артикль ж. р.); её"
+pos = "арт."
+grammar = """
+Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+"""
+
+[words.lado]  # from 19-la-boveda
+tr = "сторона, бок"
+pos = "сущ."
+lemma = "el lado"
+
+[words.largo]  # from 03-zumbido-deriva
+tr = "длинный, долгий"
+pos = "прил."
+lemma = "largo"
+
+[words.las]  # from 25-un-litro
+tr = "(артикль ж. р., мн. ч.)"
+pos = "арт."
+
+[words."línea"]  # from 13-reloj-mercurio
+tr = "линия"
+pos = "сущ."
+lemma = "la línea"
+
+[words.llama]  # from 21-el-vigia; sense fixed
+tr = "(она) звонит, зовёт"
+pos = "глаг."
+lemma = "llamar"
+grammar = """
+**llama** — *presente*, 3 л. ед. ч., от **llamar** («звать, звонить»).
+
+`llam·[[ar]]` → `llam·[[a]]`. Здесь: `llama a su jefe` = «звонит своему начальнику» (перед лицом нужно `a`).
+
+С возвратной частицей: **se llama** = «зовётся».
+"""
+
+[words.llega]  # from 23-el-faro-que-no-se-apago
+tr = "(он/оно) прибывает, приходит"
+pos = "глаг."
+lemma = "llegar"
+grammar = """
+**llega** — *presente*, 3 л. ед. ч., от **llegar**.
+
+`lleg·[[ar]]` → `lleg·[[a]]`.
+"""
+
+[words.lleva]  # from 21-el-vigia
+tr = "(он/она) везёт, несёт"
+pos = "глаг."
+lemma = "llevar"
+grammar = """
+**lleva** — *presente*, 3 л. ед. ч., от **llevar** («нести, везти»).
+
+`llev·[[ar]]` → `llev·[[a]]`
+"""
+
+[words.los]  # from 25-un-litro; also pronoun here
+tr = "(артикль м. р., мн. ч.); их"
+pos = "арт."
+
+[words.mal]  # from 10-el-reloj
+tr = "плохо; неверно"
+pos = "нар."
+lemma = "mal"
+
+[words."más"]  # from 25-un-litro
+tr = "больше, ещё"
+pos = "нар."
+
+[words.menos]  # from 12-el-faro-apagado
+tr = "меньше; меньше чем"
+pos = "нар."
+lemma = "menos"
+grammar = """
+**menos** — "меньше". `hay [[menos]] ruido` = "(здесь) меньше шума".
+"""
+
+[words.mil]  # from 25-un-litro
+tr = "тысяча"
+pos = "числ."
+lemma = "mil"
+grammar = """
+**mil** — «тысяча»; не меняется по числам: `cuatro mil` = «четыре тысячи».
+"""
+
+[words.minutos]  # from 10-el-reloj
+tr = "минуты"
+pos = "сущ."
+lemma = "el minuto"
+
+[words.mira]  # from 23-el-faro-que-no-se-apago
+tr = "(он) смотрит"
+pos = "глаг."
+lemma = "mirar"
+grammar = """
+**mira** — *presente*, 3 л. ед. ч., от **mirar**.
+
+`mir·[[ar]]` → `mir·[[a]]`.
+"""
+
+[words.mismo]  # from 23-el-faro-que-no-se-apago
+tr = "сам; тот же самый"
+pos = "прил."
+lemma = "mismo"
+
+[words.nada]  # from 25-un-litro
+tr = "ничто, ничего"
+pos = "мест."
+
+[words.nadie]  # from 24-treinta-y-una-veces
+tr = "никто"
+pos = "мест."
+
+[words.nave]  # from 23-el-faro-que-no-se-apago
+tr = "корабль, судно"
+pos = "сущ."
+lemma = "la nave"
+grammar = """
+**la nave** — сущ. *ж. р.*, ед. ч. («корабль»).
+"""
+
+[words.no]  # from 25-un-litro
+tr = "не, нет"
+pos = "нар."
+
+[words.noche]  # from 25-un-litro
+tr = "ночь"
+pos = "сущ."
+lemma = "la noche"
+
+[words.normal]  # from 21-el-vigia
+tr = "нормальный, обычный"
+pos = "прил."
+
+[words.nueva]  # from 08-el-ultimo-que-recuerda
+tr = "новая"
+pos = "прил."
+lemma = "nuevo"
+grammar = """
+**nueva** — *ж. р., ед. ч.* от **nuevo** ("новый").
+
+В тексте: `ropa [[nueva]]` ("новая одежда") — согласование с **ropa** (ж. р.). Также входит в имя собственное **Nueva Andalucía**.
+"""
+
+[words."números"]  # from 23-el-faro-que-no-se-apago
+tr = "числа; цифры"
+pos = "сущ."
+lemma = "el número"
+grammar = """
+**números** — мн. ч. от **el número** ("число"). Графическое ударение на `ú` сохраняет ударный слог.
+"""
+
+[words.otra]  # from 23-el-faro-que-no-se-apago
+tr = "другая, ещё одна"
+pos = "прил."
+lemma = "otro"
+
+[words.pantalla]  # from 17-el-permiso
+tr = "экран"
+pos = "сущ."
+lemma = "la pantalla"
+
+[words.para]  # from 25-un-litro; sense fixed
+tr = "(он/она) останавливает(ся); для"
+pos = "глаг. / предл."
+lemma = "parar"
+grammar = """
+**para** — здесь *presente*, 3 л. ед. ч., от **parar** («останавливать(ся)»): `no para la cabina` = «не останавливает кабину»; `si la cabina para` = «если кабина остановится»; `para la cabina` (в диалоге) = «останови кабину» (повелительное).
+
+Не путай с предлогом **para** («для, чтобы») — пишется так же.
+"""
+
+[words.parar]  # from 13-reloj-mercurio
+tr = "останавливаться"
+pos = "глаг."
+lemma = "parar"
+
+[words.pasajeros]  # from 17-el-permiso
+tr = "пассажиры"
+pos = "сущ."
+lemma = "el pasajero"
+
+[words.pero]  # from 24-treinta-y-una-veces
+tr = "но"
+pos = "союз"
+
+[words.personas]  # from 20-la-orden
+tr = "люди, человек (мн.)"
+pos = "сущ."
+lemma = "la persona"
+
+[words.piensa]  # from 23-el-faro-que-no-se-apago
+tr = "(он) думает"
+pos = "глаг."
+lemma = "pensar"
+grammar = """
+**piensa** — *presente*, 3 л. ед. ч., от **pensar**.
+
+*Чередование в корне:* `p[[e]]nsar → p[[ie]]nsa` (e → ie под ударением).
+"""
+
+[words.poco]  # from 11-la-dosis
+tr = "немного; чуть-чуть"
+pos = "нар."
+lemma = "poco"
+grammar = """
+**poco** — здесь наречие, "чуть-чуть": `brilla un [[poco]]` = "немного блестит".
+"""
+
+[words.pone]  # from 19-la-boveda
+tr = "(она) кладёт, ставит"
+pos = "глаг."
+lemma = "poner"
+grammar = """
+**pone** — *presente*, 3 л. ед. ч., от **poner**.
+
+`pon·[[e]]` (1 л. неправ.: `pongo`).
+"""
+
+[words.por]  # from 24-treinta-y-una-veces
+tr = "по, через, из-за"
+pos = "предл."
+
+[words.pregunta]  # from 22-el-primer-dormido
+tr = "(он) спрашивает; вопрос"
+pos = "глаг. / сущ."
+lemma = "preguntar"
+grammar = """
+**pregunta** — *presente indicativo*, 3 л. ед. ч., от **preguntar**.
+
+`pregunt·[[ar]]` → `pregunt·[[a]]`. Также бывает сущ. **la pregunta** («вопрос») — в этом тексте есть и то, и другое: `—pregunta` (глагол) и `la primera pregunta` (сущ.).
+"""
+
+[words."qué"]  # from 17-el-permiso
+tr = "что"
+pos = "мест."
+
+[words.recibe]  # from 03-zumbido-deriva
+tr = "(он) получает"
+pos = "глаг."
+lemma = "recibir"
+grammar = """
+**recibe** — *presente*, 3 л. ед. ч., от **recibir** ("получать").
+
+Правильный глагол на `-ir`: `recib·[[ir]]` → `recib·[[e]]`.
+"""
+
+[words.roja]  # from 11-la-dosis
+tr = "красная"
+pos = "прил."
+lemma = "rojo"
+grammar = """
+**roja** — ж. р. ед. ч. от **rojo**. Согласуется с **luz** (ж.).
+"""
+
+[words.sabe]  # from 19-la-boveda
+tr = "(он/она) знает"
+pos = "глаг."
+lemma = "saber"
+grammar = """
+**sabe** — *presente*, 3 л. ед. ч., от **saber**.
+
+`sab·[[e]]` (1 л. неправ.: `sé`). **saber** — знать факт/как; **conocer** — быть знакомым.
+"""
+
+[words.sale]  # from 23-el-faro-que-no-se-apago
+tr = "(он/она) выходит"
+pos = "глаг."
+lemma = "salir"
+grammar = """
+**sale** — *presente*, 3 л. ед. ч., от **salir** ("выходить").
+
+Неправильный в 1 л.: `salgo`, но в 3 л. — правильно: `sal·[[ir]]` → `sal·[[e]]`.
+
+`la señal [[sale]] al vacío` = "сигнал уходит в вакуум".
+"""
+
+[words.seguir]  # from 17-el-permiso
+tr = "продолжать, лететь дальше"
+pos = "глаг."
+lemma = "seguir"
+grammar = """
+**seguir** — *infinitivo*. Здесь **va a seguir** — ближайшее будущее: «полетит дальше».
+"""
+
+[words.seis]  # from 25-un-litro
+tr = "шесть"
+pos = "числ."
+
+[words.semana]  # from 15-el-mismo-lugar
+tr = "неделя"
+pos = "сущ."
+lemma = "la semana"
+
+[words."señor"]  # from 25-un-litro
+tr = "господин, сеньор"
+pos = "сущ."
+lemma = "el señor"
+grammar = """
+**el señor** — вежливое обращение «господин» перед фамилией: `el señor Ruiz`. Артикль нужен, когда говорят *о* человеке.
+"""
+
+[words.si]  # from 21-el-vigia
+tr = "если"
+pos = "союз"
+
+[words.siete]  # from 22-el-primer-dormido
+tr = "семь"
+pos = "числ."
+lemma = "siete"
+
+[words.silencio]  # from 19-la-boveda
+tr = "молчание, тишина"
+pos = "сущ."
+lemma = "el silencio"
+
+[words.su]  # from 25-un-litro
+tr = "его, её, их (притяж.)"
+pos = "опр."
+
+[words.sube]  # from 11-la-dosis
+tr = "(он/она) поднимается"
+pos = "глаг."
+lemma = "subir"
+grammar = """
+**sube** — *presente*, 3 л. ед. ч., от **subir** ("подниматься"). Правильный на `-ir`.
+"""
+
+[words.tiene]  # from 24-treinta-y-una-veces
+tr = "(он/она) имеет; (ей/ему) ... лет"
+pos = "глаг."
+lemma = "tener"
+grammar = """
+**tiene** — *presente*, 3 л. ед. ч., от **tener**.
+
+*Чередование:* `t[[e]]ner → t[[ie]]ne` (e → ie). Здесь: `tiene nueve años` = «ей девять лет» (возраст в испанском выражается через **tener**, а не "быть").
+"""
+
+[words.toda]  # from 22-el-primer-dormido
+tr = "вся, целая"
+pos = "опр."
+lemma = "todo"
+grammar = """
+**toda** — ж. р. ед. ч. от **todo**.
+
+Здесь: `toda una vida` = «целая жизнь» (усилительное **todo** перед артиклем).
+"""
+
+[words.trabajo]  # from 24-treinta-y-una-veces
+tr = "работа"
+pos = "сущ."
+lemma = "el trabajo"
+
+[words.treinta]  # from 24-treinta-y-una-veces
+tr = "тридцать"
+pos = "числ."
+lemma = "treinta"
+
+[words.tres]  # from 25-un-litro
+tr = "три"
+pos = "числ."
+lemma = "tres"
+
+[words.turno]  # from 24-treinta-y-una-veces
+tr = "смена; очередь"
+pos = "сущ."
+lemma = "el turno"
+
+[words.un]  # from 25-un-litro
+tr = "(неопр. артикль м. р.); один"
+pos = "арт."
+
+[words.una]  # from 25-un-litro
+tr = "(неопр. артикль ж. р.); одна"
+pos = "арт."
+
+[words.va]  # from 24-treinta-y-una-veces
+tr = "(он/она) идёт, едет"
+pos = "глаг."
+lemma = "ir"
+grammar = """
+**va** — *presente*, 3 л. ед. ч., от **ir** («идти, лететь»).
+
+**va a + инфинитив** — *futuro próximo*: `va a llevar` = «повезёт», `va a bailar` = «будет колебаться». Здесь `los va a llevar` — местоимение **los** («их») стоит перед `va`.
+
+*Неправильный.* Спряж.: `voy · vas · va · vamos · vais · van`.
+"""
+
+[words.verdad]  # from 22-el-primer-dormido
+tr = "правда, истина"
+pos = "сущ."
+lemma = "la verdad"
+grammar = """
+**la verdad** — сущ. *ж. р.*, ед. ч.
+
+Сущ. на `-dad` всегда *ж. р.*: `la verd[[ad]]`, `la ciud[[ad]]`, `la libert[[ad]]`.
+"""
+
+[words.viene]  # from 08-el-ultimo-que-recuerda
+tr = "(он) приходит, приезжает"
+pos = "глаг."
+lemma = "venir"
+grammar = """
+**viene** — *presente*, 3 л. ед. ч., от **venir** ("приходить").
+
+*Неправильный + чередование:* 1 л. ед. **vengo**, дальше — `e → ie` под ударением: `v[[ie]]nes · v[[ie]]ne · venimos · venís · v[[ie]]nen`.
+"""
+
+[words.viento]  # from 16-la-nube
+tr = "ветер"
+pos = "сущ."
+lemma = "el viento"
+
+[words.y]  # from 25-un-litro
+tr = "и"
+pos = "союз"
+
+# --- PREFILLED PHRASES (from earlier stories -- verify sense in context) ---
+
+[[phrases]]  # from 25-un-litro
+form = "otra vez"
+tr = "снова, ещё раз"
+pos = "нар."
+
+[[phrases]]  # from 23-el-faro-que-no-se-apago
+form = "tal vez"
+tr = "может быть, возможно"
+pos = "нар."
+
+# --- NEW PHRASES ---
+
+[[phrases]]
+form = "por ciento"
+tr = "процент"
+pos = "сущ."
+lemma = "por ciento"
+grammar = """
+**tres por ciento** — «три процента» (букв. «три на сто»). `por ciento` не меняется.
+"""
+
+[[phrases]]
+form = "de golpe"
+tr = "резко, внезапно"
+pos = "нар."
+
+[[phrases]]
+form = "poco a poco"
+tr = "понемногу, постепенно"
+pos = "нар."
+
+[[phrases]]
+form = "al lado de"
+tr = "рядом с"
+pos = "предл."
+grammar = """
+**una al lado de la otra** — «одна рядом с другой». `al` = `a` + `el`.
+"""
+
+[[phrases]]
+form = "de guardia"
+tr = "дежурный, на дежурстве"
+pos = "прил."
+
+# --- SENTENCES -- fill tr (add note only where it truly helps) ---
+
+[[sentences]]
+text = "> ASCENSOR ECUADOR · BASE QUITO > Turno de noche."
+tr = "Лифт «Эквадор» · база «Кито». Ночная смена."
+
+[[sentences]]
+text = "Ingeniera de guardia: Valeria Andrade."
+tr = "Дежурный инженер: Валерия Андраде."
+
+[[sentences]]
+text = "Valeria tiene veintiséis años y un trabajo extraño: mira un cable."
+tr = "Валерии двадцать шесть лет, и у неё странная работа: она наблюдает за тросом."
+
+[[sentences]]
+text = "El cable sale de la base, cerca de Quito, y sube hasta el espacio: treinta y seis mil kilómetros."
+tr = "Трос выходит с базы возле Кито и поднимается до самого космоса: тридцать шесть тысяч километров."
+
+[[sentences]]
+text = "Por el cable suben cabinas con personas y carga."
+tr = "По тросу поднимаются кабины с людьми и грузом."
+
+[[sentences]]
+text = "Esta noche hay una cabina en el cable."
+tr = "Этой ночью на тросе одна кабина."
+
+[[sentences]]
+text = "Lleva treinta pasajeros a la estación de arriba."
+tr = "Она везёт тридцать пассажиров на станцию наверху."
+
+[[sentences]]
+text = "Después, una nave los va a llevar a Ceres."
+tr = "Потом корабль повезёт их на Цереру."
+
+[[sentences]]
+text = "A las tres, la pantalla cambia de color."
+tr = "В три часа экран меняет цвет."
+
+[[sentences]]
+text = "> ALERTA: VIBRACIÓN EN EL CABLE."
+tr = "ТРЕВОГА: ВИБРАЦИЯ ТРОСА."
+
+[[sentences]]
+text = "KILÓMETRO 4.200."
+tr = "КИЛОМЕТР 4 200."
+
+[[sentences]]
+text = "Valeria abre el manual."
+tr = "Валерия открывает руководство."
+
+[[sentences]]
+text = "La página 88 es clara: «Vibración en el cable: parar la cabina»."
+tr = "Страница 88 чёткая: «Вибрация троса: остановить кабину»."
+
+[[sentences]]
+text = "Pero Valeria mira los números otra vez."
+tr = "Но Валерия ещё раз смотрит на цифры."
+
+[[sentences]]
+text = "La vibración no viene del viento."
+tr = "Вибрация идёт не от ветра."
+
+[[sentences]]
+text = "Viene de la cabina."
+tr = "Она идёт от кабины."
+
+[[sentences]]
+text = "La cabina sube, y el cable baila con ella, como una cuerda de guitarra."
+tr = "Кабина поднимается, и трос колеблется вместе с ней, как гитарная струна."
+
+[[sentences]]
+text = "Si la cabina para de golpe, el cable va a bailar más."
+tr = "Если кабина резко остановится, трос будет колебаться ещё сильнее."
+
+[[sentences]]
+text = "Llama a su jefe, el señor Mora."
+tr = "Она звонит своему начальнику, господину Море."
+
+[[sentences]]
+text = "Él duerme."
+tr = "Он спит."
+
+[[sentences]]
+text = "Contesta a la quinta llamada."
+tr = "Он отвечает на пятый звонок."
+
+[[sentences]]
+text = "—¿Qué dice el manual?"
+tr = "— Что говорит руководство?"
+
+[[sentences]]
+text = "—pregunta."
+tr = "— спрашивает он."
+
+[[sentences]]
+text = "—Parar la cabina."
+tr = "— Остановить кабину."
+
+[[sentences]]
+text = "—Entonces, para la cabina."
+tr = "— Тогда останови кабину."
+
+[[sentences]]
+text = "—El manual está mal."
+tr = "— Руководство неправо."
+
+[[sentences]]
+text = "Un silencio largo."
+tr = "Долгая тишина."
+
+[[sentences]]
+text = "—Valeria, el manual tiene cuarenta años."
+tr = "— Валерия, руководству сорок лет."
+
+[[sentences]]
+text = "Tú tienes veintiséis."
+tr = "Тебе двадцать шесть."
+
+[[sentences]]
+text = "Valeria mira la página 88."
+tr = "Валерия смотрит на страницу 88."
+
+[[sentences]]
+text = "Piensa en los treinta pasajeros."
+tr = "Она думает о тридцати пассажирах."
+
+[[sentences]]
+text = "Tal vez duermen."
+tr = "Может быть, они спят."
+
+[[sentences]]
+text = "No para la cabina."
+tr = "Она не останавливает кабину."
+
+[[sentences]]
+text = "Cambia su velocidad: tres por ciento menos."
+tr = "Она меняет скорость: на три процента меньше."
+
+[[sentences]]
+text = "Un minuto."
+tr = "Одна минута."
+
+[[sentences]]
+text = "Dos minutos."
+tr = "Две минуты."
+
+[[sentences]]
+text = "La línea roja de la pantalla baja poco a poco."
+tr = "Красная линия на экране понемногу опускается."
+
+[[sentences]]
+text = "> 03:20 · VIBRACIÓN: NORMAL."
+tr = "03:20 · ВИБРАЦИЯ: НОРМА."
+
+[[sentences]]
+text = "A las siete, la cabina llega arriba."
+tr = "В семь часов кабина прибывает наверх."
+
+[[sentences]]
+text = "Nadie en la cabina sabe nada."
+tr = "Никто в кабине ничего не знает."
+
+[[sentences]]
+text = "Valeria escribe el informe."
+tr = "Валерия пишет рапорт."
+
+[[sentences]]
+text = "Escribe la verdad, toda."
+tr = "Она пишет правду, всю."
+
+[[sentences]]
+text = "*— Una semana después —* Valeria recibe dos cartas el mismo día."
+tr = "— Неделю спустя — Валерия получает два письма в один день."
+
+[[sentences]]
+text = "> Sanción por no seguir el manual."
+tr = "Взыскание за несоблюдение руководства."
+
+[[sentences]]
+text = "> Nueva página 88 del manual."
+tr = "Новая страница 88 руководства."
+
+[[sentences]]
+text = "Autora: Valeria Andrade."
+tr = "Автор: Валерия Андраде."
+
+[[sentences]]
+text = "Pone las dos cartas en la pared, una al lado de la otra."
+tr = "Она вешает оба письма на стену, одно рядом с другим."

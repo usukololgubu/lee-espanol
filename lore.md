@@ -21,6 +21,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Dra. Ana Soto** — doctor, Estación Argyre — [#11](stories/11-la-dosis/story.md)
 - **Renata** — lighthouse keeper, Faro Vesta-7 — [#12](stories/12-el-faro-apagado/story.md)
 - **TEMIS-2** — AI judge, Colonia Olimpo, first day on the bench — [#25](stories/25-un-litro/story.md)
+- **Valeria Andrade** — night-shift cable engineer, Ascensor Ecuador (Base Quito), 26 — [#26](stories/26-tres-por-ciento/story.md)
 - **Rosa Ibáñez / Pablo Ruiz** — neighbours in módulos 14 and 15, Colonia Olimpo; six years of the same water case — [#25](stories/25-un-litro/story.md)
 
 ## Locations
@@ -33,6 +34,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Colonia Brasa** — small religious outpost on a Kuiper Belt asteroid — [#10](stories/10-el-reloj/story.md)
 - **Estación Argyre** — terraforming outpost, southern highlands of Mars, ~40 colonists — [#11](stories/11-la-dosis/story.md)
 - **Colonia Olimpo** — small Martian colony at the foot of Olympus Mons, with its own court — [#25](stories/25-un-litro/story.md)
+- **Base Quito / Ascensor Ecuador** — ground station of the 36,000 km space elevator near Quito, Earth; first story set on Earth — [#26](stories/26-tres-por-ciento/story.md)
 - **Faro Vesta-7** — relay beacon on an asteroid in the abandoned old shipping corridor between Ceres and Júpiter — [#12](stories/12-el-faro-apagado/story.md), [#23](stories/23-el-faro-que-no-se-apago/story.md)
 
 ## Ships
@@ -200,3 +202,9 @@ Each block below was written by the `story` skill at story-creation time. New bl
 - Characters: TEMIS-2 (AI judge, first-person narrator, day 1 on the job; third AI POV after ARES #1 and MIRO #21); Rosa Ibáñez (módulo 14, pays for the leaking pipe, daughter on Earth); Pablo Ruiz (módulo 15, collects the drip for his tomatoes); el juez anterior (a human judge, offstage, heard case 001 every Tuesday for six years and never ruled)
 - Locations: Colonia Olimpo (Mars, foot of Olympus Mons; modules, small gardens, a court system)
 - Terms: el caso 001 (one litre of water a night from an old pipe between two modules); Artículo 12 / Artículo 31 (Martian water law: water belongs to whoever pays for it / whoever collects it); las leyes de Marte (4,000 pages)
+
+### #26 — tres-por-ciento
+- Characters: Valeria Andrade (26, night-shift cable engineer at Base Quito); el señor Mora (her boss, offstage voice on the phone)
+- Locations: Base Quito / Ascensor Ecuador (space-elevator ground station near Quito, Earth; cable 36,000 km to la estación de arriba; first story set on Earth)
+- Terms: la cabina (elevator climber, 30 passengers bound for Ceres via the upper station); el manual (40 years old; página 88: "vibración en el cable: parar la cabina"); tres por ciento (Valeria's speed cut that damps the climber-induced resonance at km 4,200)
+- Reappears: Ceres (destination of the passengers' onward ship, offstage)

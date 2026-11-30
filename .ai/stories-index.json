@@ -198,5 +198,13 @@
     "setting": "Colonia Olimpo, a small colony at the foot of Olympus Mons, Mars",
     "date_generated": "2026-10-09",
     "length_words": "297"
+  },
+  "26-tres-por-ciento": {
+    "title": "Tres por ciento",
+    "logline": "En Ecuador, Valeria vigila el cable de un ascensor al espacio, y esta noche el cable baila.",
+    "protagonist": "cable engineer (Valeria Andrade)",
+    "setting": "Base Quito, the ground station of the Ecuador space elevator, Earth",
+    "date_generated": "2026-11-30",
+    "length_words": "299"
   }
 }
