@@ -1,6 +1,6 @@
 ---
 name: lee-story-pipeline
-description: Make a new lee-espanol story end to end (concept, story, enrichment, page design, preview, publish), with parallel subagents. Use when the user asks for a new story ("новый рассказ", "next story", /lee-story-pipeline) or a scheduled run fires.
+description: Make a new lee-espanol story end to end (concept, story, enrichment, page design, publish), with parallel subagents. Use when the user asks for a new story ("новый рассказ", "next story", /lee-story-pipeline) or a scheduled run fires.
 ---
 
 # lee-story-pipeline
@@ -19,7 +19,7 @@ Talk to the user in Russian, short and plain. Repo text (commits, docs) stays En
 
 ```
 main ── concept ── story.md ──┬── [design agent: opus]  index.html (design only) ──┐
-                              ├── [enrich agent: sonnet] enrichment.toml ──────────┼── apply + checks ── preview ── publish
+                              ├── [enrich agent: sonnet] enrichment.toml ──────────┼── apply + checks ── publish ── report
                               └── main: lore.md + archetype bookkeeping ───────────┘
 ```
 
@@ -36,10 +36,13 @@ Design is the critical path. Start it first, in the same message as the enrich a
 
 ## Modes
 
-- **Interactive** (default): the user picks the concept and OKs the preview.
+- **Interactive** (default): the user picks the concept.
 - **Unattended** (scheduled run, or the user said "сам выбери" / "без вопросов"): you
-  pick the concept yourself. Still stop at the preview: **never publish without the
-  user's OK.**
+  pick the concept yourself.
+
+Both modes publish to main on their own once step 4 is green. **Don't ask for an OK
+on the preview** (the user decided this on 2026-11-30). If the user wants changes
+after reading, make them on main as a follow-up commit.
 
 ## Python
 
@@ -160,17 +163,10 @@ Add story NN: <Spanish title>
 Rendered as <the in-universe artifact>: <archetype, font pair, palette in a few words>.
 ```
 
-### 7. Preview
+### 7. Publish (no OK needed)
 
-- Cloud session with the Artifact tool: publish `stories/NN-slug/index.html` as an
-  artifact (icon `book`) and give its link.
-- Always also give the branch link (works on the phone, no login):
-  `https://raw.githack.com/usukololgubu/lee-espanol/story/NN-slug/stories/NN-slug/index.html`
-- On the user's Windows machine: `start "" "stories/NN-slug/index.html"`.
-
-Send 2–3 lines in Russian: title, logline, the artifact framing. Ask for OK.
-
-### 8. Publish (only after the user's OK)
+Only if checks in step 4 are green. If something stays red that you can't fix, stop,
+push the branch, and tell the user what's broken instead of publishing.
 
 ```bash
 git checkout main && git pull --ff-only origin main
@@ -182,8 +178,13 @@ git push origin --delete story/NN-slug
 If main moved, re-run step 4 on the rebased branch before merging: index.html and
 vocabulario.html are generated and must be rebuilt, not hand-merged.
 
-GitHub Pages deploys by itself. Reply with the live link:
+In a cloud session that may only push to an assigned branch, use that branch in
+place of `story/NN-slug` (and don't delete it).
+
+### 8. Report
+
+GitHub Pages deploys by itself in a minute or two. Send 2–3 lines in Russian: title,
+logline, the artifact framing, and the live link:
 `https://usukololgubu.github.io/lee-espanol/stories/NN-slug/`
 
-Changes requested instead: make them on the branch, re-run step 4, commit, push, new
-preview.
+Changes requested later: make them on main, re-run step 4, commit, push.
