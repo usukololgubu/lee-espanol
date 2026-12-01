@@ -22,6 +22,8 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Renata** — lighthouse keeper, Faro Vesta-7 — [#12](stories/12-el-faro-apagado/story.md)
 - **TEMIS-2** — AI judge, Colonia Olimpo, first day on the bench — [#25](stories/25-un-litro/story.md)
 - **Valeria Andrade** — night-shift cable engineer, Ascensor Ecuador (Base Quito), 26 — [#26](stories/26-tres-por-ciento/story.md)
+- **Diego Ferrer** — life-support auditor ("el chico del aire"), Colonia Galileo, Ganymede — [#27](stories/27-uno-mas/story.md)
+- **Marta** — 81, Ganymede-born; officially dead since a year, lives hidden in closed módulo 9 — [#27](stories/27-uno-mas/story.md)
 - **Rosa Ibáñez / Pablo Ruiz** — neighbours in módulos 14 and 15, Colonia Olimpo; six years of the same water case — [#25](stories/25-un-litro/story.md)
 
 ## Locations
@@ -35,6 +37,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Estación Argyre** — terraforming outpost, southern highlands of Mars, ~40 colonists — [#11](stories/11-la-dosis/story.md)
 - **Colonia Olimpo** — small Martian colony at the foot of Olympus Mons, with its own court — [#25](stories/25-un-litro/story.md)
 - **Base Quito / Ascensor Ecuador** — ground station of the 36,000 km space elevator near Quito, Earth; first story set on Earth — [#26](stories/26-tres-por-ciento/story.md)
+- **Colonia Galileo** — colony of 212 on Ganymede, Jupiter system; old modules closed for a decade; rule: at 80 everyone returns to Earth — [#27](stories/27-uno-mas/story.md)
 - **Faro Vesta-7** — relay beacon on an asteroid in the abandoned old shipping corridor between Ceres and Júpiter — [#12](stories/12-el-faro-apagado/story.md), [#23](stories/23-el-faro-que-no-se-apago/story.md)
 
 ## Ships
@@ -208,3 +211,9 @@ Each block below was written by the `story` skill at story-creation time. New bl
 - Locations: Base Quito / Ascensor Ecuador (space-elevator ground station near Quito, Earth; cable 36,000 km to la estación de arriba; first story set on Earth)
 - Terms: la cabina (elevator climber, 30 passengers bound for Ceres via the upper station); el manual (40 years old; página 88: "vibración en el cable: parar la cabina"); tres por ciento (Valeria's speed cut that damps the climber-induced resonance at km 4,200)
 - Reappears: Ceres (destination of the passengers' onward ship, offstage)
+
+### #27 — uno-mas
+- Characters: Diego Ferrer (auditor of the colony's air budget, "el chico del aire"); Marta (81, born on Ganymede, declared dead a year ago by a friendly doctor; lives in módulo 9 with plants, books and tea); un amigo médico (offstage, wrote «muerta» in her file)
+- Locations: Colonia Galileo (Ganymede; 212 on the list; módulo 9 closed for ten years)
+- Terms: el informe de aire (monthly air-consumption report counted per breathing person); el reglamento (at 80 everyone returns to Earth; a person off the list is a danger to everyone's air); medio por ciento (Marta's share of the colony's air); Earth gravity ~7× Ganymede's, too much for Ganymede-born bones
+- Reappears: none — new setting
