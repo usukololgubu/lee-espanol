@@ -24,6 +24,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Valeria Andrade** — night-shift cable engineer, Ascensor Ecuador (Base Quito), 26 — [#26](stories/26-tres-por-ciento/story.md)
 - **Diego Ferrer** — life-support auditor ("el chico del aire"), Colonia Galileo, Ganymede — [#27](stories/27-uno-mas/story.md)
 - **Marta** — 81, Ganymede-born; officially dead since a year, lives hidden in closed módulo 9 — [#27](stories/27-uno-mas/story.md)
+- **Ramiro Paz** — water engineer from Ceres, counts the colony's water ration; first visit to Earth (Quito) — [#28](stories/28-agua-del-cielo/story.md)
 - **Rosa Ibáñez / Pablo Ruiz** — neighbours in módulos 14 and 15, Colonia Olimpo; six years of the same water case — [#25](stories/25-un-litro/story.md)
 
 ## Locations
@@ -36,7 +37,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Colonia Brasa** — small religious outpost on a Kuiper Belt asteroid — [#10](stories/10-el-reloj/story.md)
 - **Estación Argyre** — terraforming outpost, southern highlands of Mars, ~40 colonists — [#11](stories/11-la-dosis/story.md)
 - **Colonia Olimpo** — small Martian colony at the foot of Olympus Mons, with its own court — [#25](stories/25-un-litro/story.md)
-- **Base Quito / Ascensor Ecuador** — ground station of the 36,000 km space elevator near Quito, Earth; first story set on Earth — [#26](stories/26-tres-por-ciento/story.md)
+- **Base Quito / Ascensor Ecuador** — ground station of the 36,000 km space elevator near Quito, Earth; first story set on Earth — [#26](stories/26-tres-por-ciento/story.md), [#28](stories/28-agua-del-cielo/story.md)
 - **Colonia Galileo** — colony of 212 on Ganymede, Jupiter system; old modules closed for a decade; rule: at 80 everyone returns to Earth — [#27](stories/27-uno-mas/story.md)
 - **Faro Vesta-7** — relay beacon on an asteroid in the abandoned old shipping corridor between Ceres and Júpiter — [#12](stories/12-el-faro-apagado/story.md), [#23](stories/23-el-faro-que-no-se-apago/story.md)
 
@@ -217,3 +218,9 @@ Each block below was written by the `story` skill at story-creation time. New bl
 - Locations: Colonia Galileo (Ganymede; 212 on the list; módulo 9 closed for ten years)
 - Terms: el informe de aire (monthly air-consumption report counted per breathing person); el reglamento (at 80 everyone returns to Earth; a person off the list is a danger to everyone's air); medio por ciento (Marta's share of the colony's air); Earth gravity ~7× Ganymede's, too much for Ganymede-born bones
 - Reappears: none — new setting
+
+### #28 — agua-del-cielo
+- Characters: Ramiro Paz (ingeniero de agua from Ceres, first-person field notes on his first visit to Earth); Alba (his six-year-old daughter on Ceres, offstage: «Papá, ¿cómo es la lluvia?»); la mujer de la oficina (Base Quito baggage desk)
+- Locations: Quito (the city itself, in the rain)
+- Terms: doce litros al día (Ceres water ration per person; water is ice dug from rock, heated, cleaned and counted); cada kilo cuesta mucho dinero (elevator freight is paid by mass); tres meses (Earth→Ceres trip)
+- Reappears: Base Quito / Ascensor Ecuador (#26 — now seen from a passenger's side); Ceres (the colony's home, offstage)

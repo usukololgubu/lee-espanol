@@ -214,5 +214,13 @@
     "setting": "Colonia Galileo, a small colony on Ganymede, Jupiter system",
     "date_generated": "2026-12-01",
     "length_words": "300"
+  },
+  "28-agua-del-cielo": {
+    "title": "Agua del cielo",
+    "logline": "Ramiro cuenta cada litro de agua en Ceres. En la Tierra, el agua cae del cielo.",
+    "protagonist": "water engineer from Ceres (Ramiro Paz)",
+    "setting": "Quito, Earth, and Base Quito (the space-elevator station), during his first visit to Earth",
+    "date_generated": "2026-12-07",
+    "length_words": "282"
   }
 }
