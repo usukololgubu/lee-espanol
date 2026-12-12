@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricoh GR II: учебник</title>
+<meta name="claude:search" content="Интерактивный учебник по компактной камере Ricoh GR / GR II для новичка. Вращаемая 3D-модель камеры с кликабельными кнопками, курс из восьми уроков с тренажёром экспозиции и калькулятором Snap-фокуса, справочник всех пунктов меню с рекомендациями, рецепты настроек с пошаговой инструкцией и поиск. Тёмная тема, удобно на телефоне.">
+<meta name="theme-color" content="#141416">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#course"><span class="gr">GR</span> учебник</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Поиск: ISO, Snap, ночь, ADJ…" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+
+<nav id="tabs" class="tabs">
+  <a href="#camera" data-sec="camera"><i>◉</i><span>Камера</span></a>
+  <a href="#course" data-sec="course"><i>☰</i><span>Курс</span></a>
+  <a href="#menu" data-sec="menu"><i>⚙</i><span>Меню</span></a>
+  <a href="#recipes" data-sec="recipes"><i>✦</i><span>Рецепты</span></a>
+  <a href="#help" data-sec="help"><i>?</i><span>Справка</span></a>
+</nav>
+
+<main>
+  <section id="v-camera" class="view">
+    <div class="cam-grid">
+      <div class="viewer">
+        <div id="stage"></div>
+      </div>
+      <div class="cam-side">
+        <div class="sidebar-row"><div id="side-tabs" class="seg sides"></div><label class="tgl"><input type="checkbox" id="showall"> подписи</label></div>
+        <div id="ctl-list" class="chips"></div>
+        <div id="info" class="card info"></div>
+      </div>
+    </div>
+  </section>
+  <section id="v-page" class="view"></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
