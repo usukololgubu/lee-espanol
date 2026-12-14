@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La huella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gelasio:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  Artifact: conservation record (condition report) for object TRQ-0001, the boot print
+  at Tranquilidad — the file Irene inherits from Olmedo's desk and will leave for the next
+  conservator. Left: photogrammetric contour plate of the print under glass, swept by a
+  slow scanner beam. Right: frosted drafting-film record sheet with the dated entries,
+  the anodized site plaque, Olmedo's letter in a glassine sleeve, and an empty sleeve
+  for the next letter.
+-->
+<style>
+:root{
+  --regolith:#8a8780;
+  --regolith-deep:#6f6c66;
+  --film:#f1f1ec;
+  --film-edge:#d9d8d0;
+  --ink:#1d2023;
+  --slate:#4a5763;
+  --plate:#24282c;
+  --plate-ink:#e9e6dc;
+  --accent:#b23a26;
+  --glass:rgba(220,232,240,.14);
+  --mono:'Red Hat Mono',ui-monospace,monospace;
+  --serif:'Gelasio',Georgia,serif;
+  --display:'Instrument Serif','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{background:var(--regolith)}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--serif);
+  background:
+    radial-gradient(120% 80% at 18% 10%, rgba(255,255,255,.16), transparent 60%),
+    radial-gradient(90% 70% at 90% 100%, rgba(0,0,0,.22), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--regolith);
+  overflow-x:hidden;
+}
+/* slow sheen drifting across the vitrine glass */
+body::before{
+  content:'';position:fixed;inset:-20% -40%;pointer-events:none;z-index:0;
+  background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,.07) 48%, rgba(255,255,255,.02) 52%, transparent 58%);
+  animation:sheen 38s ease-in-out infinite alternate;
+}
+@keyframes sheen{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+
+a.back{
+  position:absolute;top:1.1rem;left:1.3rem;z-index:5;
+  font:500 .74rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:#1b1d1f;text-decoration:none;
+  padding:.45rem .6rem;border:1px solid rgba(27,29,31,.35);
+  transition:color .2s,border-color .2s,background .2s;
+}
+a.back:hover{color:var(--film);background:var(--accent);border-color:var(--accent)}
+
+.dossier{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);
+  gap:clamp(1.5rem,3.5vw,3.5rem);
+  max-width:1280px;margin:0 auto;
+  padding:clamp(4rem,7vw,5.5rem) clamp(1rem,3vw,2.5rem) 4rem;
+  align-items:start;
+}
+
+/* ── left: the plate ───────────────────────────────────── */
+.plate{
+  position:sticky;top:1.5rem;
+  margin:0;
+}
+.vitrine{
+  position:relative;
+  background:#3b3a37;
+  border:1px solid rgba(0,0,0,.5);
+  box-shadow:0 0 0 6px rgba(241,241,236,.08), 0 18px 40px rgba(0,0,0,.35), inset 0 0 60px rgba(0,0,0,.55);
+  aspect-ratio:3/4.4;
+  overflow:hidden;
+}
+.vitrine svg{display:block;width:100%;height:100%}
+.vitrine::after{ /* glass */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg, rgba(255,255,255,.13), transparent 35%, transparent 70%, rgba(255,255,255,.05));
+}
+.scan{animation:scan 16s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes scan{
+  0%{transform:translateY(-60px);opacity:0}
+  8%{opacity:1}
+  50%{transform:translateY(560px);opacity:1}
+  58%{opacity:0}
+  100%{transform:translateY(560px);opacity:0}
+}
+.plate figcaption{
+  margin-top:.9rem;
+  display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;
+  font:400 .78rem/1.5 var(--mono);color:#1b1d1f;letter-spacing:.04em;
+}
+.plate figcaption dt{text-transform:uppercase;letter-spacing:.14em;color:#2a2c2e;opacity:.8}
+.plate figcaption dd{margin:0}
+
+/* ── right: the record sheet ───────────────────────────── */
+.sheet{
+  position:relative;
+  background:
+    linear-gradient(var(--film),var(--film)) padding-box;
+  border:1px solid var(--film-edge);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 22px 50px rgba(0,0,0,.28);
+  padding:clamp(1.4rem,3.4vw,3rem) clamp(1.2rem,3.6vw,3.4rem) 2.4rem;
+}
+/* punched binder holes along the left edge */
+.sheet::before{
+  content:'';position:absolute;left:.7rem;top:3rem;bottom:3rem;width:14px;
+  background:radial-gradient(circle at 7px 7px, var(--regolith-deep) 5px, rgba(0,0,0,.18) 6px, transparent 7px) 0 0/14px 33.3% repeat-y;
+  opacity:.9;
+}
+.head{
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:end;
+  border-bottom:2px solid var(--ink);padding-bottom:.9rem;margin-left:.6rem;
+}
+.inst{font:500 .72rem/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
+.head h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(3rem,7vw,5.4rem);line-height:.9;margin:.35rem 0 0;letter-spacing:-.01em;
+}
+.head h1 i{color:var(--accent)}
+.objno{
+  text-align:right;font:600 .78rem/1.3 var(--mono);letter-spacing:.12em;color:var(--slate)
+}
+.objno b{display:block;font:400 2.1rem/1 var(--display);color:var(--ink);letter-spacing:0}
+
+.fields{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0 0 2.2rem .6rem;border-bottom:1px solid var(--ink);
+}
+.fields div{padding:.55rem .7rem .6rem 0;border-right:1px solid rgba(29,32,35,.18)}
+.fields div+div{padding-left:.7rem}
+.fields div:last-child{border-right:0}
+.fields span{display:block;font:500 .64rem/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--slate)}
+.fields strong{display:block;font:500 .9rem/1.35 var(--mono);color:var(--ink)}
+.fields .flag{color:var(--accent)}
+
+/* story body */
+article[data-story-body]{
+  margin-left:.6rem;
+  font-size:clamp(1.13rem,1.05rem + .3vw,1.25rem);
+  line-height:1.82;
+  counter-reset:entry;
+  max-width:44rem;
+}
+article p{margin:0 0 1.05rem}
+
+/* the anodized site plaque */
+.plaque{
+  margin:0 0 2.4rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg,#2c3034,var(--plate));
+  color:var(--plate-ink);
+  padding:1.5rem 1.6rem 1.4rem;
+  border-radius:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.4), 0 6px 14px rgba(0,0,0,.2);
+  position:relative;
+}
+.plaque::before,.plaque::after{ /* screws */
+  content:'';position:absolute;top:.7rem;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#9a9a96,#4d4f50);
+}
+.plaque::before{left:.7rem}.plaque::after{right:.7rem}
+.plaque p{margin:0}
+.plaque .ttl{
+  font:600 .82rem/1.5 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:#e2c9a0;border-bottom:1px solid rgba(233,230,220,.25);padding-bottom:.55rem;margin-bottom:.7rem;
+}
+.plaque .main{font-family:var(--display);font-size:clamp(1.5rem,1.2rem + 1vw,1.95rem);line-height:1.3}
+.plaque .rule{margin-top:.7rem;font:italic 400 1.02rem/1.6 var(--serif);color:#cfcbbf}
+
+/* dated entries */
+article h2{
+  counter-increment:entry;
+  display:flex;align-items:baseline;gap:.8rem;
+  margin:2.3rem 0 .9rem;
+  font:500 .86rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);
+}
+article h2::before{
+  content:'Entrada ' counter(entry,decimal-leading-zero);
+  font-weight:600;color:var(--film);background:var(--ink);
+  padding:.18rem .5rem;letter-spacing:.14em;
+}
+article h2::after{content:'';flex:1;height:1px;background:rgba(29,32,35,.28);transform:translateY(-.25em)}
+article h2 em{font-style:normal}
+
+/* pulled fragment in the margin */
+article .pull{
+  font-family:var(--display);font-size:clamp(1.9rem,1.4rem + 1.4vw,2.5rem);line-height:1.2;
+  margin:1.4rem 0 1.6rem;padding-left:1.1rem;border-left:3px solid var(--accent);
+}
+article .pull .false{color:var(--accent);font-style:italic}
+
+/* Olmedo's letter in a glassine sleeve */
+.sleeve{
+  position:relative;margin:1.8rem 0 2rem -.2rem;
+  padding:2.2rem 1.4rem 1.2rem;
+  background:linear-gradient(170deg, rgba(255,255,255,.55), rgba(232,236,236,.75));
+  border:1px solid rgba(74,87,99,.28);
+  box-shadow:0 2px 0 rgba(255,255,255,.7) inset, 0 8px 18px rgba(29,32,35,.12);
+}
+/* label lives in CSS so the tokenizer never sees it */
+.sleeve::before{
+  content:'Doc. adjunto A';
+  position:absolute;top:-.7rem;left:1rem;
+  font:600 .68rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  background:var(--accent);color:var(--film);padding:.42rem .55rem;
+}
+.sleeve .note{
+  background:#faf7ec;
+  border:1px solid #e3dcc6;
+  padding:1.2rem 1.3rem;
+  transform:rotate(-.6deg);
+  box-shadow:0 3px 8px rgba(29,32,35,.08);
+}
+.sleeve blockquote{margin:0}
+.sleeve blockquote p{font-style:italic;margin:0;line-height:1.85}
+
+.dialogue{margin-left:1.4rem}
+
+/* closing: the empty sleeve for the next conservator */
+.last{margin-top:1.6rem}
+.next-sleeve{
+  margin:1.1rem 0 0 .6rem;max-width:44rem;
+  border:1px dashed rgba(74,87,99,.5);
+  padding:1rem 1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font:500 .72rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);
+  background:repeating-linear-gradient(0deg, transparent 0 1.9rem, rgba(74,87,99,.12) 1.9rem calc(1.9rem + 1px));
+  min-height:7.5rem;
+}
+.next-sleeve b{color:var(--accent);font-weight:600}
+
+.sig{
+  margin:2.2rem 0 0 .6rem;padding-top:.8rem;border-top:1px solid var(--ink);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+  font:400 .72rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);
+}
+
+/* Palabras nuevas slot */
+.nw{margin:2rem 0 0 .6rem;font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.nw summary{cursor:pointer;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-size:.74rem}
+.nw summary:hover{color:var(--accent)}
+.nw ol{columns:2 15rem;column-gap:2rem;padding-left:1.4rem;margin:.8rem 0 0}
+.nw-item{break-inside:avoid;margin-bottom:.25rem}
+.nw-item a{color:inherit;text-decoration:none}
+.nw-item a:hover .nw-lemma{color:var(--accent)}
+.nw-lemma{font-family:var(--serif);font-weight:600;font-size:1rem}
+.nw-pos{color:var(--slate);font-size:.72rem;letter-spacing:.08em}
+.nw-tr{color:#3a3f44}
+
+/* hover cue */
+article .w{border-bottom:1px dotted rgba(29,32,35,.35)}
+article .w:hover{border-bottom-color:var(--accent);color:var(--accent)}
+article .plaque .w{border-bottom-color:rgba(233,230,220,.35)}
+article .plaque .w:hover{color:#f0d7ae;border-bottom-color:#f0d7ae}
+
+/* popups: small museum object labels */
+.pop{
+  background:var(--plate);color:var(--plate-ink);
+  padding:.8rem 1rem .85rem;border-radius:2px;
+  border-top:3px solid var(--accent);
+  max-width:320px;
+  font:400 .95rem/1.5 var(--serif);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  transform:translateY(4px);
+  filter:blur(2px);
+  transition:opacity .18s,transform .18s,filter .18s;
+}
+.pop.show{transform:none;filter:none}
+.pop.has-grammar{max-width:390px}
+.pop.idiom{max-width:410px}
+.pop.sentence{max-width:350px}
+.pop .lemma{font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.1;margin-bottom:.15rem}
+.pop .pos{font:500 .64rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#e2c9a0;margin-bottom:.45rem}
+.pop .tr{margin-bottom:.45rem}
+.pop .g-block{border-top:1px solid rgba(233,230,220,.2);padding-top:.5rem;margin-top:.4rem;font-size:.87rem;line-height:1.55}
+.pop .g-block p{margin:0 0 .45rem}
+.pop .g-block p:last-child{margin-bottom:0}
+.pop .g-block b{font-weight:600;font-style:italic;color:#fff}
+.pop .g-block i{font:500 .7rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#e2c9a0}
+.pop .g-block code{font-family:var(--mono);font-size:.82em;padding:0 .3em;background:rgba(233,230,220,.1);border-radius:2px}
+.pop .g-block u{text-decoration:none;background:var(--accent);color:#fff;padding:0 .22em;border-radius:2px;font-weight:600}
+.pop .breakdown{border-top:1px solid rgba(233,230,220,.2);margin-top:.45rem;padding-top:.45rem;display:grid;gap:.18rem}
+.pop .bd-row{display:flex;justify-content:space-between;gap:1.2rem;font-size:.86rem}
+.pop .bd-w{font-style:italic}
+.pop .bd-tr{opacity:.75;text-align:right}
+.pop .literal{margin-top:.4rem;font-size:.83rem;opacity:.85}
+.pop .literal .lit-label{font:500 .6rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-right:.35em}
+.pop .link{display:inline-block;margin-top:.3rem;font:500 .7rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e2c9a0;text-decoration:none}
+.pop .link:hover{color:#fff}
+.pop.sentence .s-label{font:500 .6rem/1.4 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:#e2c9a0;margin-bottom:.3rem}
+.pop.sentence .s-tr{font-style:italic;font-size:1rem}
+.pop.sentence .s-note{font-style:normal}
+
+/* responsive */
+@media (max-width:900px){
+  .dossier{grid-template-columns:1fr}
+  .plate{position:relative;top:0;max-width:420px;width:100%;margin:0 auto}
+  .vitrine{aspect-ratio:3/3.2}
+}
+@media (max-width:560px){
+  a.back{top:.6rem;left:.6rem;font-size:.66rem;padding:.35rem .45rem}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields div:nth-child(2){border-right:0}
+  .fields div:nth-child(3){padding-left:0}
+  .fields div:nth-child(-n+2){border-bottom:1px solid rgba(29,32,35,.18)}
+  .head{grid-template-columns:1fr}
+  .objno{text-align:left}
+  .sheet::before{display:none}
+  .head,.fields,article[data-story-body],.next-sleeve,.sig,.nw{margin-left:0}
+  .dialogue{margin-left:.6rem}
+}
+</style>
+<style data-popup-invariants>
+/* Behavior-critical — designer styles override visuals via higher specificity. */
+.w, .s { cursor: help; border-bottom: 1px dotted currentColor; }
+.s { border-bottom-style: dashed; }
+/* Scope highlight: the whole sentence (when a sentence popup is open) or the whole
+   idiom span. Themed via --accent, falling back to the page's ink color. Designers may
+   override with higher specificity. */
+.w.hl, .s.hl { background: color-mix(in srgb, var(--accent, currentColor) 16%, transparent); border-radius: 2px; }
+.pop {
+  position: absolute; z-index: 1000;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+}
+.pop.show { opacity: 1; pointer-events: auto; }
+/* invisible bridge so the cursor can travel from word into popup */
+.pop::after {
+  content: ''; position: absolute;
+  left: -12px; right: -12px;
+  height: 12px; bottom: -12px;
+}
+.pop.below::after { bottom: auto; top: -12px; }
+
+/* Reading progress hairline (auto-managed). Theme via --accent on :root or body;
+   hide entirely per-page with .reading-progress{display:none} if it doesn't fit the design. */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  width: 0; max-width: 100%;
+  background: var(--accent, currentColor);
+  z-index: 1001; pointer-events: none;
+  transition: width 0.08s linear;
+  will-change: width;
+}
+
+/* Respect users who prefer reduced motion. Disables decorative animation/transition
+   across the page; the progress hairline is also hidden. Popups still appear (no transform
+   reliance) — only their fade is shortened. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reading-progress { display: none; }
+}
+
+/* "Palabras nuevas" block (auto-injected right after the story body; a designer may
+   instead pre-place an element with [data-new-words] anywhere to control the slot).
+   Structural only — colors/fonts inherit the page's own vars, overridable per story. */
+.nw { margin: 1.6em 0 0; }
+.nw summary { cursor: pointer; font-weight: 600; }
+.nw ol { margin: 0.6em 0 0; padding-left: 1.3em; }
+.nw-item { margin: 0.2em 0; }
+.nw-item a { color: inherit; text-decoration: none; }
+.nw-lemma { font-style: italic; }
+.nw-pos { font-size: 0.75em; opacity: 0.65; margin: 0 0.35em; }
+.nw-tr { opacity: 0.85; }
+.nw-item a:hover .nw-lemma { color: var(--accent, currentColor); }
+</style>
+</head>
+<body>
+
+<a class="back" href="../../index.html">← Índice</a>
+
+<div class="dossier">
+
+  <!-- ── Photogrammetric plate of the print under glass ── -->
+  <figure class="plate" aria-hidden="true">
+    <div class="vitrine">
+      <svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" role="presentation">
+        <defs>
+          <filter id="dust" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>
+            <feColorMatrix in="n" values="0 0 0 0 .78  0 0 0 0 .77  0 0 0 0 .74  0 0 0 .5 0"/>
+          </filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter>
+          <radialGradient id="lamp" cx="45%" cy="38%" r="70%">
+            <stop offset="0" stop-color="#8e8b84"/>
+            <stop offset=".6" stop-color="#5d5b56"/>
+            <stop offset="1" stop-color="#2e2d2b"/>
+          </radialGradient>
+          <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b23a26" stop-opacity="0"/>
+            <stop offset=".85" stop-color="#e46a4f" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#ff9a7d" stop-opacity=".75"/>
+          </linearGradient>
+          <clipPath id="sole">
+            <path d="M150 70 C196 70 214 104 214 150 L212 250 C211 300 206 336 196 360 C184 388 116 388 104 360 C94 336 89 300 88 250 L86 150 C86 104 104 70 150 70Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- regolith under lamp -->
+        <rect width="300" height="440" fill="url(#lamp)"/>
+        <rect width="300" height="440" filter="url(#dust)" opacity=".9"/>
+        <!-- scattered grains -->
+        <g fill="#c9c5bb" opacity=".35">
+          <circle cx="30" cy="40" r="1.4"/><circle cx="262" cy="58" r="1"/><circle cx="48" cy="300" r="1.8"/>
+          <circle cx="270" cy="250" r="1.2"/><circle cx="232" cy="410" r="1.6"/><circle cx="60" cy="400" r="1"/>
+          <circle cx="20" cy="190" r="1.1"/><circle cx="284" cy="150" r="1.5"/><circle cx="120" cy="30" r="1"/>
+        </g>
+
+        <!-- depression: shadowed sole -->
+        <path d="M150 70 C196 70 214 104 214 150 L212 250 C211 300 206 336 196 360 C184 388 116 388 104 360 C94 336 89 300 88 250 L86 150 C86 104 104 70 150 70Z"
+              fill="#2f2e2b" opacity=".55" filter="url(#soft)" transform="translate(3 4)"/>
+        <path d="M150 70 C196 70 214 104 214 150 L212 250 C211 300 206 336 196 360 C184 388 116 388 104 360 C94 336 89 300 88 250 L86 150 C86 104 104 70 150 70Z"
+              fill="#5a5853"/>
+
+        <!-- tread bars (pressed ridges) -->
+        <g clip-path="url(#sole)">
+          <g stroke="#7d7a73" stroke-width="7" stroke-linecap="square" opacity=".85">
+            <path d="M70 96 h160"/><path d="M70 116 h160"/><path d="M70 136 h160"/>
+            <path d="M70 156 h160"/><path d="M70 176 h160"/><path d="M70 196 h160"/>
+            <path d="M70 216 h160"/><path d="M70 236 h160"/><path d="M70 256 h160"/>
+            <path d="M70 276 h160"/><path d="M70 296 h160"/><path d="M70 316 h160"/>
+            <path d="M70 336 h160"/><path d="M70 356 h160"/><path d="M70 376 h160"/>
+          </g>
+          <g stroke="#3e3c38" stroke-width="1.4" opacity=".7">
+            <path d="M70 100 h160"/><path d="M70 120 h160"/><path d="M70 140 h160"/>
+            <path d="M70 160 h160"/><path d="M70 180 h160"/><path d="M70 200 h160"/>
+            <path d="M70 220 h160"/><path d="M70 240 h160"/><path d="M70 260 h160"/>
+            <path d="M70 280 h160"/><path d="M70 300 h160"/><path d="M70 320 h160"/>
+            <path d="M70 340 h160"/><path d="M70 360 h160"/>
+          </g>
+        </g>
+
+        <!-- photogrammetric depth contours -->
+        <g fill="none" stroke="#e9e6dc" stroke-width=".7" opacity=".55">
+          <path d="M150 58 C206 58 228 98 228 150 L226 252 C225 306 219 346 207 372 C192 404 108 404 93 372 C81 346 75 306 74 252 L72 150 C72 98 94 58 150 58Z"/>
+          <path d="M150 46 C216 46 242 92 242 150 L240 254 C239 312 232 356 218 384 C200 420 100 420 82 384 C68 356 61 312 60 254 L58 150 C58 92 84 46 150 46Z" stroke-dasharray="3 3" opacity=".7"/>
+          <path d="M150 84 C186 84 200 112 200 152 L198 248 C197 294 193 326 185 348 C175 372 125 372 115 348 C107 326 103 294 102 248 L100 152 C100 112 114 84 150 84Z" opacity=".6"/>
+          <path d="M150 104 C176 104 184 126 184 156 L183 244 C182 284 179 310 172 328 C165 344 135 344 128 328 C121 310 118 284 117 244 L116 156 C116 126 124 104 150 104Z" opacity=".45"/>
+        </g>
+
+        <!-- ghost: a second outline, slightly mis-registered -->
+        <path d="M150 70 C196 70 214 104 214 150 L212 250 C211 300 206 336 196 360 C184 388 116 388 104 360 C94 336 89 300 88 250 L86 150 C86 104 104 70 150 70Z"
+              fill="none" stroke="#e46a4f" stroke-width=".9" stroke-dasharray="1.5 4" opacity=".55"
+              transform="rotate(1.6 150 230) translate(5 -3)"/>
+
+        <!-- scanner beam -->
+        <g class="scan">
+          <rect x="0" y="-60" width="300" height="60" fill="url(#beam)"/>
+          <path d="M0 0 H300" stroke="#ff9a7d" stroke-width=".8" opacity=".9"/>
+        </g>
+
+        <!-- registration marks -->
+        <g stroke="#e9e6dc" stroke-width=".8" opacity=".75" fill="none">
+          <g transform="translate(22 22)"><path d="M-8 0 H8 M0 -8 V8"/><circle r="4"/></g>
+          <g transform="translate(278 22)"><path d="M-8 0 H8 M0 -8 V8"/><circle r="4"/></g>
+          <g transform="translate(22 418)"><path d="M-8 0 H8 M0 -8 V8"/><circle r="4"/></g>
+          <g transform="translate(278 418)"><path d="M-8 0 H8 M0 -8 V8"/><circle r="4"/></g>
+        </g>
+        <!-- scale bar -->
+        <g transform="translate(196 404)" stroke="#e9e6dc" stroke-width="1" opacity=".8">
+          <path d="M0 0 H64"/>
+          <path d="M0 -4 V4 M16 -2.5 V2.5 M32 -4 V4 M48 -2.5 V2.5 M64 -4 V4"/>
+          <rect x="0" y="-2" width="16" height="2" fill="#e9e6dc" stroke="none"/>
+          <rect x="32" y="-2" width="16" height="2" fill="#e9e6dc" stroke="none"/>
+        </g>
+        <!-- north arrow -->
+        <g transform="translate(36 404)" fill="none" stroke="#e9e6dc" stroke-width="1" opacity=".8">
+          <path d="M0 6 L0 -10 M-4 -5 L0 -10 L4 -5"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption>
+      <dl style="display:contents">
+        <dt>Lámina</dt><dd>TRQ-0001 / fotogrametría</dd>
+        <dt>Escala</dt><dd>0 — 10 cm</dd>
+        <dt>Lugar</dt><dd>0°40′ N · 23°28′ E</dd>
+        <dt>Vidrio</dt><dd>vitrina 1 · sellada</dd>
+      </dl>
+    </figcaption>
+  </figure>
+
+  <!-- ── Conservation record sheet ── -->
+  <main class="sheet">
+    <header class="head">
+      <div>
+        <div class="inst">Sitio Histórico Tranquilidad · Registro de conservación</div>
+        <h1>La <i>huella</i></h1>
+      </div>
+      <div class="objno">Objeto<b>TRQ-0001</b>hoja 29</div>
+    </header>
+
+    <div class="fields">
+      <div><span>Objeto</span><strong>Huella de bota</strong></div>
+      <div><span>Material</span><strong>Regolito</strong></div>
+      <div><span>Conservadora</span><strong>I. Vidal</strong></div>
+      <div><span>Estado</span><strong class="flag">en revisión</strong></div>
+    </div>
+
+    <article data-story-body>
+      <blockquote class="plaque">
+        <p class="ttl"><span class="w" data-tr="«Исторический объект Спокойствие» — место посадки на Луне" data-pos="имя" data-lemma="" data-grammar="" data-si="0">SITIO HISTÓRICO TRANQUILIDAD</span> — <span class="w" data-tr="луна, спутник" data-pos="сущ." data-lemma="la luna" data-grammar="" data-si="0">LUNA</span></p>
+        <p class="main"><span class="w" data-tr="здесь, сюда" data-pos="нар." data-lemma="" data-grammar="" data-si="0">Aquí</span>, <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="0">en</span> <span class="w" data-tr="одна тысяча девятьсот шестьдесят девять" data-pos="числ." data-lemma="mil novecientos sesenta y nueve" data-grammar="*-cientos / -cientas* согласуется в роде: **novecientos** (м. р.) → **novecientas** (ж. р.)." data-si="0">1969</span>, <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="0">una</span> <span class="w" data-tr="человек, личность" data-pos="сущ." data-lemma="la persona" data-grammar="" data-si="0">persona</span> <span class="w" data-tr="(он/она) шёл, прошёл пешком" data-pos="глаг." data-lemma="caminar" data-grammar="**caminó** — *pretérito indefinido*, 3 л. ед. ч., от **caminar** (&quot;идти пешком&quot;).
+
+`camin·[[ar]]` → `camin·[[ó]]`. Ударение на `ó`, как у всех правильных `-ar` глаголов в 3 л. ед. ч. прошедшего.
+" data-si="0">caminó</span> <span class="w" data-tr="впервые, в первый раз" data-pos="нар." data-lemma="" data-grammar="" data-si="0">por primera vez</span> <span class="w" data-tr="на, поверх" data-pos="предл." data-lemma="" data-grammar="" data-si="0">sobre</span> <span class="w" data-tr="другой" data-pos="мест." data-lemma="otro" data-grammar="" data-si="0">otro</span> <span class="w" data-tr="мир" data-pos="сущ." data-lemma="el mundo" data-grammar="" data-si="0">mundo</span><span class="s" data-tr="ИСТОРИЧЕСКИЙ ОБЪЕКТ «СПОКОЙСТВИЕ» — ЛУНА. Здесь, в 1969 году, человек впервые прошёл по другому миру." data-si="0">.</span></p>
+        <p class="rule"><span class="w" data-tr="пожалуйста" data-pos="нар." data-lemma="" data-grammar="" data-si="1">Por favor</span>, <span class="w" data-tr="не, нет" data-pos="нар." data-lemma="" data-grammar="" data-si="1">no</span> <span class="w" data-tr="выходить, покидать" data-pos="глаг." data-lemma="salir" data-grammar="**salir** — *infinitivo* («выходить»). `para salir` = «чтобы выйти».
+" data-si="1">salir</span> <span class="w" data-tr="из/от (de + el)" data-pos="предл." data-lemma="" data-grammar="**del** = **de** + **el** (слияние предлога с артиклем м. р.). `la médica del puerto` = «врач порта».
+" data-si="1">del</span> <span class="w" data-tr="дорога, путь" data-pos="сущ." data-lemma="el camino" data-grammar="**el camino** — сущ. *м. р.*: `salir del camino` = «сойти с дороги».
+
+Совпадает с формой глагола **camino** («(я) иду пешком»), но здесь это существительное.
+" data-si="1">camino</span><span class="s" data-tr="Пожалуйста, не сходите с дороги." data-si="1">.</span></p>
+      </blockquote>
+
+      <h2><em><span class="w" data-tr="понедельник" data-pos="сущ." data-lemma="el lunes" data-grammar="**el lunes** — *м. р.*, форма одинакова в ед. и мн. ч. (**los lunes**).
+
+Дни недели в испанском пишутся со строчной буквы.
+" data-si="2">Lunes</span>, <span class="w" data-tr="шесть" data-pos="числ." data-lemma="seis" data-grammar="" data-si="2">06</span>:<span class="w" data-tr="ноль" data-pos="числ." data-lemma="cero" data-grammar="" data-si="2">00</span></em></h2>
+      <p><span class="w" data-tr="меня зовут" data-pos="идиома" data-lemma="llamarse" data-grammar="**me llamo** — *presente*, 1 л. ед. ч., от возвратного **llamarse**.
+
+*Возвратный:* `me llamo TEMIS-2` = «меня зовут ТЕМИС-2» (букв. «я зову себя»).
+" data-si="2" data-parts="[{&quot;w&quot;: &quot;me&quot;, &quot;tr&quot;: &quot;себя&quot;}, {&quot;w&quot;: &quot;llamo&quot;, &quot;tr&quot;: &quot;(я) зову&quot;}]" data-literal="я зову себя">Me llamo</span> <span class="w" data-tr="Ирена Видаль — героиня рассказа" data-pos="имя" data-lemma="" data-grammar="" data-si="2">Irene Vidal</span> <span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="2">y</span> <span class="w" data-tr="(я) есть, являюсь" data-pos="глаг." data-lemma="ser" data-grammar="**soy** — *presente*, 1 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+" data-si="2">soy</span> <span class="w" data-tr="хранительница, консерватор (ж.)" data-pos="сущ." data-lemma="la conservadora" data-grammar="" data-si="2">conservadora</span><span class="s" data-tr="— Понедельник, 06:00 — Меня зовут Ирена Видаль, я хранительница." data-si="2">.</span> <span class="w" data-tr="мой" data-pos="опр." data-lemma="" data-grammar="" data-si="3">Mi</span> <span class="w" data-tr="работа" data-pos="сущ." data-lemma="el trabajo" data-grammar="" data-si="3">trabajo</span> <span class="w" data-tr="(он/она) есть, является" data-pos="глаг." data-lemma="ser" data-grammar="**es** — *presente*, 3 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+" data-si="3">es</span> <span class="w" data-tr="заботиться, беречь" data-pos="глаг." data-lemma="cuidar" data-grammar="**cuidar** — *инфинитив*, правильный глагол на `-ar`.
+
+`cuidar` + прямое дополнение: `cuidar una huella` = «беречь след».
+" data-si="3">cuidar</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="3">una</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="3">huella</span><span class="s" data-tr="Моя работа — беречь один след." data-si="3">.</span> <span class="w" data-tr="(он/она) есть, является" data-pos="глаг." data-lemma="ser" data-grammar="**es** — *presente*, 3 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+" data-si="4">Es</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="4">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="4">huella</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="4">de</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="4">una</span> <span class="w" data-tr="сапог, ботинок" data-pos="сущ." data-lemma="la bota" data-grammar="" data-si="4">bota</span>, <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="4">en</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="4">el</span> <span class="w" data-tr="пыль" data-pos="сущ." data-lemma="el polvo" data-grammar="" data-si="4">polvo</span> <span class="w" data-tr="серый" data-pos="прил." data-lemma="gris" data-grammar="" data-si="4">gris</span>, <span class="w" data-tr="внизу, под" data-pos="нар." data-lemma="debajo" data-grammar="**debajo de** — «под (чем-то)».
+
+`debajo de un vidrio` = «под стеклом». Антоним: **encima de**.
+" data-si="4">debajo</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="4">de</span> <span class="w" data-tr="(неопр. артикль м. р.); один" data-pos="арт." data-lemma="" data-grammar="" data-si="4">un</span> <span class="w" data-tr="стекло" data-pos="сущ." data-lemma="el vidrio" data-grammar="" data-si="4">vidrio</span><span class="s" data-tr="Это след от ботинка в серой пыли, под стеклом." data-si="4">.</span> <span class="w" data-tr="каждый" data-pos="опр." data-lemma="cada" data-grammar="" data-si="5">Cada</span> <span class="w" data-tr="год" data-pos="сущ." data-lemma="el año" data-grammar="" data-si="5">año</span> <span class="w" data-tr="(они) приходят, приезжают" data-pos="глаг." data-lemma="venir" data-grammar="**vienen** — *presente*, 3 л. мн. ч., от **venir** (&quot;приходить&quot;).
+
+*Чередование в корне:* `v[[e]]nir → v[[ie]]nen` (e → ie).
+" data-si="5">vienen</span> <span class="w" data-tr="сто" data-pos="числ." data-lemma="cien" data-grammar="" data-si="5">cien</span> <span class="w" data-tr="тысяча" data-pos="числ." data-lemma="mil" data-grammar="**mil** — «тысяча»; не меняется по числам: `cuatro mil` = «четыре тысячи».
+" data-si="5">mil</span> <span class="w" data-tr="туристы" data-pos="сущ." data-lemma="el turista" data-grammar="**turistas** — мн. ч. от **turista**. Слово оканчивается на `-a`, но одно для м. и ж. р.: `el turista`, `la turista`.
+" data-si="5">turistas</span><span class="s" data-tr="Каждый год приезжают сто тысяч туристов." data-si="5">.</span> <span class="w" data-tr="(они) смотрят" data-pos="глаг." data-lemma="mirar" data-grammar="**miran** — *presente*, 3 л. мн. ч., от **mirar**.
+
+`mir·[[ar]]` → `mir·[[an]]`
+
+Здесь: `que lo miran` = &quot;что на него смотрят&quot;.
+" data-si="6">Miran</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="6">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="6">huella</span>, <span class="w" data-tr="(они) достают; делают (фото)" data-pos="глаг." data-lemma="sacar" data-grammar="**sacan** — *presente*, 3 л. мн. ч., от **sacar** (&quot;вытаскивать&quot;).
+
+`sac·[[ar]]` → `sac·[[an]]`.
+
+**sacar una foto** — «сфотографировать».
+" data-si="6">sacan</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="6">una</span> <span class="w" data-tr="фотография" data-pos="сущ." data-lemma="la foto" data-grammar="**la foto** — сущ. *ж. р.*, ед. ч.
+
+*Исключение:* оканчивается на `-o`, но женского рода (сокращение от **la fotografía**).
+" data-si="6">foto</span> <span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="6">y</span> <span class="w" data-tr="себя, себе (возвр.)" data-pos="мест." data-lemma="" data-grammar="**se** — возвратная частица: `se llama` = «зовётся» (букв. «называет себя»).
+" data-si="6">se</span> <span class="w" data-tr="уходят, едут" data-pos="глаг." data-lemma="ir" data-grammar="**van** — *presente*, 3 л. мн. ч., неправильный, от **ir**.
+
+Здесь **se van** — «уходят» (возвратное): `Los dos se van contentos` = «Оба уходят довольные».
+" data-si="6">van</span><span class="s" data-tr="Они смотрят на след, делают фото и уходят." data-si="6">.</span> <span class="w" data-tr="некоторые" data-pos="мест." data-lemma="alguno" data-grammar="**algunos** — *мест.*, м. р., мн. ч.
+
+Перед сущ. мн. ч.: **algunos días** = &quot;некоторые дни&quot;.
+" data-si="7">Algunos</span> <span class="w" data-tr="(они) плачут" data-pos="глаг." data-lemma="llorar" data-grammar="**lloran** — *presente* от **llorar** (&quot;плакать&quot;), 3 л. мн. ч.
+
+Правильный глагол на `-ar`: 3 л. мн. → окончание `-an`.
+
+`llor·[[ar]]` → `llor·[[an]]`
+" data-si="7">lloran</span><span class="s" data-tr="Некоторые плачут." data-si="7">.</span></p>
+      <p><span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="8">En</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="8">la</span> <span class="w" data-tr="луна, спутник" data-pos="сущ." data-lemma="la luna" data-grammar="" data-si="8">Luna</span> <span class="w" data-tr="не, нет" data-pos="нар." data-lemma="" data-grammar="" data-si="8">no</span> <span class="w" data-tr="есть, имеется" data-pos="глаг." data-lemma="haber" data-grammar="**hay** — безличная форма от **haber** («есть, имеется»).
+
+`hay treinta y nueve camas más` = «есть ещё тридцать девять кроватей».
+" data-si="8">hay</span> <span class="w" data-tr="ветер" data-pos="сущ." data-lemma="el viento" data-grammar="" data-si="8">viento</span> <span class="w" data-tr="ни" data-pos="союз" data-lemma="ni" data-grammar="**ni X. Ni Y. Ni Z.** — повтор для усиления отрицания: &quot;ни X, ни Y, ни Z&quot;.
+
+При этом часто стоит общее `no` ранее: `no va a recordar nada. Ni mi cara. Ni el silencio` — каждое `ni` усиливает уже выраженное отрицание.
+" data-si="8">ni</span> <span class="w" data-tr="дождь" data-pos="сущ." data-lemma="la lluvia" data-grammar="" data-si="8">lluvia</span><span class="s" data-tr="На Луне нет ни ветра, ни дождя." data-si="8">.</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="9">Una</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="9">huella</span> <span class="w" data-tr="(она) может" data-pos="глаг." data-lemma="poder" data-grammar="**puede** — *presente*, 3 л. ед. ч., от **poder** «мочь».
+
+*Чередование* (o → ue): `p[[o]]der → p[[ue]]de`. **Puede encender** «может включить».
+" data-si="9">puede</span> <span class="w" data-tr="длиться" data-pos="глаг." data-lemma="durar" data-grammar="**durar** — *инфинитив*, правильный глагол на `-ar`.
+
+`puede durar` = **poder** + инфинитив: «может длиться».
+" data-si="9">durar</span> <span class="w" data-tr="(неопр. артикль м. р.); один" data-pos="арт." data-lemma="" data-grammar="" data-si="9">un</span> <span class="w" data-tr="миллион" data-pos="сущ." data-lemma="el millón" data-grammar="**un millón de años** — после **millón** всегда стоит **de**: `un millón de años`.
+
+Множественное: **dos millones**.
+" data-si="9">millón</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="9">de</span> <span class="w" data-tr="годы, лет" data-pos="сущ." data-lemma="el año" data-grammar="" data-si="9">años</span><span class="s" data-tr="След может сохраняться миллион лет." data-si="9">.</span> <span class="w" data-tr="это, то" data-pos="мест." data-lemma="eso" data-grammar="" data-si="10">Eso</span> <span class="w" data-tr="(они) говорят" data-pos="глаг." data-lemma="decir" data-grammar="**dicen** — *presente*, 3 л. мн. ч., от **decir** (&quot;говорить&quot;).
+
+Неправильный. Спряж.: `digo · dices · dice · decimos · decís · dicen`.
+
+`los archivos [[dicen]]` (&quot;файлы говорят&quot; — переносное &quot;говорят&quot;).
+" data-si="10">dicen</span> <span class="w" data-tr="(артикль м. р., мн. ч.); их" data-pos="арт." data-lemma="" data-grammar="" data-si="10">los</span> <span class="w" data-tr="книги" data-pos="сущ." data-lemma="el libro" data-grammar="" data-si="10">libros</span><span class="s" data-tr="Так говорят книги." data-si="10">.</span></p>
+
+      <h2><em><span class="w" data-tr="вторник" data-pos="сущ." data-lemma="el martes" data-grammar="**el martes** — «вторник», *м. р.*; форма ед. и мн. ч. одинаковая. **todos los martes** = «каждый вторник».
+" data-si="11">Martes</span>, <span class="w" data-tr="четырнадцать" data-pos="числ." data-lemma="catorce" data-grammar="" data-si="11">14</span>:<span class="w" data-tr="ноль" data-pos="числ." data-lemma="cero" data-grammar="" data-si="11">00</span></em></h2>
+      <p><span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="11">El</span> <span class="w" data-tr="господин, сеньор" data-pos="сущ." data-lemma="el señor" data-grammar="**el señor** — вежливое обращение «господин» перед фамилией: `el señor Ruiz`. Артикль нужен, когда говорят *о* человеке.
+" data-si="11">señor</span> <span class="w" data-tr="Ольмедо — фамилия" data-pos="имя" data-lemma="" data-grammar="" data-si="11">Olmedo</span> <span class="w" data-tr="(он/она) берёг, ухаживал" data-pos="глаг." data-lemma="cuidar" data-grammar="**cuidó** — *pretérito indefinido*, 3 л. ед. ч., от **cuidar** (&quot;беречь&quot;).
+
+`cuid·[[ar]]` → `cuid·[[ó]]`.
+" data-si="11">cuidó</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="11">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="11">huella</span> <span class="w" data-tr="в течение" data-pos="предл." data-lemma="durante" data-grammar="" data-si="11">durante</span> <span class="w" data-tr="сорок" data-pos="числ." data-lemma="" data-grammar="" data-si="11">cuarenta</span> <span class="w" data-tr="годы, лет" data-pos="сущ." data-lemma="el año" data-grammar="" data-si="11">años</span><span class="s" data-tr="— Вторник, 14:00 — Господин Ольмедо берёг след сорок лет." data-si="11">.</span> <span class="w" data-tr="(он/она) умер(ла)" data-pos="глаг." data-lemma="morir" data-grammar="**murió** — *pretérito indefinido*, 3 л. ед. ч., от **morir** («умирать»).
+
+*Чередование в корне:* `m[[o]]rir → m[[u]]rió` (o → u). Прошедшее законченное: `murió hace un año` = «умерла год назад».
+" data-si="12">Murió</span> <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="12">en</span> <span class="w" data-tr="март" data-pos="сущ." data-lemma="marzo" data-grammar="**en marzo** — «в марте». Месяцы пишутся со строчной буквы, артикль не нужен.
+" data-si="12">marzo</span><span class="s" data-tr="Он умер в марте." data-si="12">.</span> <span class="w" data-tr="сегодня" data-pos="нар." data-lemma="hoy" data-grammar="" data-si="13">Hoy</span> <span class="w" data-tr="(я) открываю" data-pos="глаг." data-lemma="abrir" data-grammar="**abro** — *presente*, 1 л. ед. ч.
+" data-si="13">abro</span> <span class="w" data-tr="его, её, их (притяж.)" data-pos="опр." data-lemma="" data-grammar="" data-si="13">su</span> <span class="w" data-tr="письменный стол" data-pos="сущ." data-lemma="el escritorio" data-grammar="" data-si="13">escritorio</span> <span class="w" data-tr="впервые, в первый раз" data-pos="нар." data-lemma="" data-grammar="" data-si="13">por primera vez</span><span class="s" data-tr="Сегодня я впервые открываю его письменный стол." data-si="13">.</span> <span class="w" data-tr="внутри" data-pos="нар." data-lemma="" data-grammar="" data-si="14">Dentro</span> <span class="w" data-tr="есть, имеется" data-pos="глаг." data-lemma="haber" data-grammar="**hay** — безличная форма от **haber** («есть, имеется»).
+
+`hay treinta y nueve camas más` = «есть ещё тридцать девять кроватей».
+" data-si="14">hay</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="14">una</span> <span class="w" data-tr="письмо" data-pos="сущ." data-lemma="la carta" data-grammar="" data-si="14">carta</span> <span class="w" data-tr="с" data-pos="предл." data-lemma="" data-grammar="" data-si="14">con</span> <span class="w" data-tr="мой" data-pos="опр." data-lemma="" data-grammar="" data-si="14">mi</span> <span class="w" data-tr="имя, название" data-pos="сущ." data-lemma="el nombre" data-grammar="" data-si="14">nombre</span><span class="s" data-tr="Внутри лежит письмо с моим именем." data-si="14">.</span></p>
+      <aside class="sleeve">
+        <div class="note">
+          <blockquote><p>«<span class="w" data-tr="Ирена — имя героини" data-pos="имя" data-lemma="" data-grammar="" data-si="15">Irene</span>: <span class="w" data-tr="(он/она) делает; … назад" data-pos="глаг." data-lemma="hacer" data-grammar="**hace** + отрезок времени — идиома «… назад».
+
+*Дословно:* `hace un mes` = «делает месяц» → «месяц назад». Глагол **hace** не меняется.
+" data-si="15">hace</span> <span class="w" data-tr="пятьдесят" data-pos="числ." data-lemma="cincuenta" data-grammar="" data-si="15">cincuenta</span> <span class="w" data-tr="годы, лет" data-pos="сущ." data-lemma="el año" data-grammar="" data-si="15">años</span>, <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="15">una</span> <span class="w" data-tr="ночь" data-pos="сущ." data-lemma="la noche" data-grammar="" data-si="15">noche</span>, <span class="w" data-tr="(неопр. артикль м. р.); один" data-pos="арт." data-lemma="" data-grammar="" data-si="15">un</span> <span class="w" data-tr="транспортное средство" data-pos="сущ." data-lemma="el vehículo" data-grammar="" data-si="15">vehículo</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="15">de</span> <span class="w" data-tr="туристы" data-pos="сущ." data-lemma="el turista" data-grammar="**turistas** — мн. ч. от **turista**. Слово оканчивается на `-a`, но одно для м. и ж. р.: `el turista`, `la turista`.
+" data-si="15">turistas</span> <span class="w" data-tr="вышла, отбыла" data-pos="глаг." data-lemma="salir" data-grammar="**salió** — *pretérito indefinido*, 3 л. ед. ч., от **salir**.
+
+`sal·[[ió]]` — законченное действие в прошлом.
+" data-si="15">salió</span> <span class="w" data-tr="из/от (de + el)" data-pos="предл." data-lemma="" data-grammar="**del** = **de** + **el** (слияние предлога с артиклем м. р.). `la médica del puerto` = «врач порта».
+" data-si="15">del</span> <span class="w" data-tr="дорога, путь" data-pos="сущ." data-lemma="el camino" data-grammar="**el camino** — сущ. *м. р.*: `salir del camino` = «сойти с дороги».
+
+Совпадает с формой глагола **camino** («(я) иду пешком»), но здесь это существительное.
+" data-si="15">camino</span><span class="s" data-tr="«Ирена: пятьдесят лет назад, одной ночью, туристический аппарат сошёл с дороги." data-si="15">.</span> <span class="w" data-tr="(он/она) прошёл; прошла" data-pos="глаг." data-lemma="pasar" data-grammar="**pasó** — *pretérito indefinido*, 3 л. ед. ч., от **pasar** (&quot;проходить&quot;).
+
+`pas·[[ar]]` → `pas·[[ó]]`. Графическое ударение на `ó`.
+
+`ya [[pasó]] hace años` = &quot;уже прошёл много лет назад&quot;.
+" data-si="16">Pasó</span> <span class="w" data-tr="поверх, над" data-pos="предл." data-lemma="" data-grammar="**por encima de** — «поверх, сверху». `Pasó por encima de la huella` = «Он проехал по следу».
+" data-si="16">por encima de</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="16">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="16">huella</span><span class="s" data-tr="Он проехал по следу." data-si="16">.</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="17">La</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="17">huella</span> <span class="w" data-tr="оригинальный, подлинный" data-pos="прил." data-lemma="original" data-grammar="**original** — прилагательное с одной формой для м. и ж. р.: `la huella original`, `el plan original`.
+" data-si="17">original</span> <span class="w" data-tr="уже не, больше не" data-pos="нар." data-lemma="" data-grammar="" data-si="17">ya no</span> <span class="w" data-tr="(он/она) существует" data-pos="глаг." data-lemma="existir" data-grammar="**existe** — *presente*, 3 л. ед. ч., от **existir**.
+
+Правильный на `-ir`: `exist·[[ir]]` → `exist·[[e]]`.
+" data-si="17">existe</span><span class="s" data-tr="Настоящего следа больше нет." data-si="17">.</span> <span class="w" data-tr="я" data-pos="мест." data-lemma="" data-grammar="" data-si="18">Yo</span> <span class="w" data-tr="(я) сделал" data-pos="глаг." data-lemma="hacer" data-grammar="**hice** — *pretérito indefinido*, 1 л. ед. ч., от **hacer** (&quot;делать&quot;).
+
+*Неправильный.* Корень меняется на [[hic-]]. Спряж.: `hice · hiciste · hizo · hicimos · hicisteis · hicieron`.
+
+*Уровень выше A1:* прошедшее время, но форма очень частая.
+" data-si="18">hice</span> <span class="w" data-tr="другая, ещё одна" data-pos="прил." data-lemma="otro" data-grammar="" data-si="18">otra</span> <span class="w" data-tr="с" data-pos="предл." data-lemma="" data-grammar="" data-si="18">con</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="18">una</span> <span class="w" data-tr="сапог, ботинок" data-pos="сущ." data-lemma="la bota" data-grammar="" data-si="18">bota</span> <span class="w" data-tr="старая, древняя" data-pos="прил." data-lemma="viejo" data-grammar="" data-si="18">vieja</span> <span class="w" data-tr="из/от (de + el)" data-pos="предл." data-lemma="" data-grammar="**del** = **de** + **el** (слияние предлога с артиклем м. р.). `la médica del puerto` = «врач порта».
+" data-si="18">del</span> <span class="w" data-tr="музей" data-pos="сущ." data-lemma="el museo" data-grammar="" data-si="18">museo</span><span class="s" data-tr="Я сделал другой старым ботинком из музея." data-si="18">.</span> <span class="w" data-tr="мне жаль, извините" data-pos="идиома" data-lemma="sentir" data-grammar="**lo siento** — устойчивое выражение для извинения или сочувствия.
+
+*Дословно:* «я это чувствую» = «мне жаль».
+" data-si="19" data-parts="[{&quot;w&quot;: &quot;lo&quot;, &quot;tr&quot;: &quot;это&quot;}, {&quot;w&quot;: &quot;siento&quot;, &quot;tr&quot;: &quot;(я) чувствую&quot;}]" data-literal="это чувствую">Lo siento</span><span class="s" data-tr="Мне жаль." data-si="19">.</span> — <span class="w" data-tr="Ольмедо — фамилия" data-pos="имя" data-lemma="" data-grammar="" data-si="20">Olmedo</span>»</p></blockquote>
+        </div>
+      </aside>
+
+      <h2><em><span class="w" data-tr="среда" data-pos="сущ." data-lemma="el miércoles" data-grammar="**el miércoles** — *м. р.*, форма одинакова в ед. и мн. ч.
+
+Дни недели в испанском пишутся со строчной буквы.
+" data-si="20">Miércoles</span>, <span class="w" data-tr="десять" data-pos="числ." data-lemma="diez" data-grammar="" data-si="20">10</span>:<span class="w" data-tr="ноль" data-pos="числ." data-lemma="cero" data-grammar="" data-si="20">00</span></em></h2>
+      <p><span class="w" data-tr="(я) читаю" data-pos="глаг." data-lemma="leer" data-grammar="**leo** — *presente*, 1 л. ед. ч., от **leer** («читать»): `Leo las notas otra vez` = «Я снова читаю записи».
+
+*Внимание:* в других рассказах **Leo** (с заглавной) — имя персонажа; здесь это форма глагола, заглавная буква — просто начало предложения.
+" data-si="20">Leo</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="20">la</span> <span class="w" data-tr="письмо" data-pos="сущ." data-lemma="la carta" data-grammar="" data-si="20">carta</span> <span class="w" data-tr="десять" data-pos="числ." data-lemma="diez" data-grammar="" data-si="20">diez</span> <span class="w" data-tr="раза" data-pos="сущ." data-lemma="la vez" data-grammar="**veces** — мн. ч. от **la vez** «раз».
+
+`ve[[z]]` → `ve[[c]]es` (z → c перед `-es`). **Treinta y nueve veces** «тридцать девять раз».
+" data-si="20">veces</span><span class="s" data-tr="— Ольмедо» — Среда, 10:00 — Я читаю письмо десять раз." data-si="20">.</span> <span class="w" data-tr="потом, после" data-pos="нар." data-lemma="después" data-grammar="" data-si="21">Después</span> <span class="w" data-tr="меня, мне; себя (возвр.)" data-pos="мест." data-lemma="" data-grammar="" data-si="21">me</span> <span class="w" data-tr="(я) кладу, ставлю" data-pos="глаг." data-lemma="poner" data-grammar="**pongo** — *presente*, 1 л. ед. ч., от **poner** («класть, ставить»).
+
+*Неправильный:* в 1 л. ед. добавляется [[g]]: `pon·[[go]]`. Остальные формы: `pones · pone · ponemos · ponéis · ponen`.
+
+`La pongo` — **la** («её») относится к **botella** и стоит перед глаголом.
+" data-si="21">pongo</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="21">el</span> <span class="w" data-tr="(скафандр) костюм" data-pos="сущ." data-lemma="el traje" data-grammar="**el traje** — костюм; здесь имеется в виду скафандр (`traje espacial`).
+" data-si="21">traje</span>, <span class="w" data-tr="(я) выхожу" data-pos="глаг." data-lemma="salir" data-grammar="**salgo** — *presente*, 1 л. ед. ч., от **salir** (&quot;выходить&quot;).
+
+*Неправильный:* в 1 л. ед. ч. появляется [[g]]. `sal·ir` → `sal[[g]]·o`. Остальные лица правильные: `sales · sale · salimos`.
+" data-si="21">salgo</span> <span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="21">y</span> <span class="w" data-tr="(я) смотрю" data-pos="глаг." data-lemma="mirar" data-grammar="**miro** — *presente*, 1 л. ед. ч., от **mirar** («смотреть»). `Miro el campo vacío` = «Я смотрю на пустую графу».
+
+*Внимание:* в других рассказах заглавное **MIRO** — имя бортовой системы корабля; здесь это просто форма глагола со строчной буквы (стоит в начале предложения).
+" data-si="21">miro</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="21">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="21">huella</span><span class="s" data-tr="Потом надеваю скафандр, выхожу и смотрю на след." data-si="21">.</span></p>
+      <p class="pull"><span class="w" data-tr="(он/она) есть, является" data-pos="глаг." data-lemma="ser" data-grammar="**es** — *presente*, 3 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+" data-si="22">Es</span> <span class="w" data-tr="идеальная" data-pos="прил." data-lemma="perfecto" data-grammar="**perfecta** — *ж. р.* от **perfecto**, согласуется с **huella**.
+" data-si="22">perfecta</span><span class="s" data-tr="Он идеальный." data-si="22">.</span> <span class="false"><span class="w" data-tr="(он/она) есть, является" data-pos="глаг." data-lemma="ser" data-grammar="**es** — *presente*, 3 л. ед. ч., от **ser** («быть»).
+
+*Неправильный.* Спряж.: `soy · eres · es · somos · sois · son`.
+" data-si="23">Es</span> <span class="w" data-tr="поддельная, ложная" data-pos="прил." data-lemma="falso" data-grammar="**falsa** — *ж. р.* от **falso**, согласуется с **huella** (ж. р.).
+
+`falso → falsa`.
+" data-si="23">falsa</span><span class="s" data-tr="Он поддельный." data-si="23">.</span></span></p>
+      <p><span class="w" data-tr="завтра (также: утро)" data-pos="нар." data-lemma="mañana" data-grammar="**mañana** — здесь наречие «завтра»: `Mañana llegan dos científicos`.
+
+Как существительное **la mañana** = «утро».
+" data-si="24">Mañana</span> <span class="w" data-tr="прибывают" data-pos="глаг." data-lemma="llegar" data-grammar="**llegan** — *presente*, 3 л. мн. ч.
+
+`lleg·[[ar]]` → `lleg·[[an]]`
+" data-si="24">llegan</span> <span class="w" data-tr="два" data-pos="числ." data-lemma="" data-grammar="" data-si="24">dos</span> <span class="w" data-tr="учёные" data-pos="сущ." data-lemma="el científico" data-grammar="" data-si="24">científicos</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="24">de</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="24">la</span> <span class="w" data-tr="Земля (планета)" data-pos="сущ." data-lemma="la tierra" data-grammar="" data-si="24">Tierra</span> <span class="w" data-tr="с" data-pos="предл." data-lemma="" data-grammar="" data-si="24">con</span> <span class="w" data-tr="(неопр. артикль м. р.); один" data-pos="арт." data-lemma="" data-grammar="" data-si="24">un</span> <span class="w" data-tr="сканер" data-pos="сущ." data-lemma="el escáner" data-grammar="**el escáner** — сущ. *м. р.*, мн. ч. **los escáneres**.
+" data-si="24">escáner</span> <span class="w" data-tr="новый" data-pos="прил." data-lemma="nuevo" data-grammar="" data-si="24">nuevo</span><span class="s" data-tr="Завтра с Земли приезжают двое учёных с новым сканером." data-si="24">.</span> <span class="w" data-tr="уходят, едут" data-pos="глаг." data-lemma="ir" data-grammar="**van** — *presente*, 3 л. мн. ч., неправильный, от **ir**.
+
+Здесь **se van** — «уходят» (возвратное): `Los dos se van contentos` = «Оба уходят довольные».
+" data-si="25">Van</span> <span class="w" data-tr="к, в, на (предлог); (винит. падеж лица)" data-pos="предл." data-lemma="" data-grammar="" data-si="25">a</span> <span class="w" data-tr="изучать" data-pos="глаг." data-lemma="estudiar" data-grammar="**estudiar** — *infinitivo*.
+
+В обороте **va a estudiar** = &quot;будет изучать&quot; (*futuro próximo*).
+" data-si="25">estudiar</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="25">el</span> <span class="w" data-tr="пыль" data-pos="сущ." data-lemma="el polvo" data-grammar="" data-si="25">polvo</span> <span class="w" data-tr="из, от, о (родит. падеж)" data-pos="предл." data-lemma="" data-grammar="" data-si="25">de</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="25">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="25">huella</span><span class="s" data-tr="Они будут изучать пыль следа." data-si="25">.</span> <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="26">En</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="26">una</span> <span class="w" data-tr="час" data-pos="сущ." data-lemma="la hora" data-grammar="**la hora** — &quot;час; время (по часам)&quot;. Род женский.
+
+`a la hora` = &quot;вовремя; в установленное время&quot;.
+" data-si="26">hora</span> <span class="w" data-tr="уходят, едут" data-pos="глаг." data-lemma="ir" data-grammar="**van** — *presente*, 3 л. мн. ч., неправильный, от **ir**.
+
+Здесь **se van** — «уходят» (возвратное): `Los dos se van contentos` = «Оба уходят довольные».
+" data-si="26">van</span> <span class="w" data-tr="к, в, на (предлог); (винит. падеж лица)" data-pos="предл." data-lemma="" data-grammar="" data-si="26">a</span> <span class="w" data-tr="знать" data-pos="глаг." data-lemma="saber" data-grammar="**saber** — *инфинитив* «знать».
+
+После **sin** идёт инфинитив: **sin saber** «не зная».
+" data-si="26">saber</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="26">la</span> <span class="w" data-tr="правда, истина" data-pos="сущ." data-lemma="la verdad" data-grammar="**la verdad** — сущ. *ж. р.*, ед. ч.
+
+Сущ. на `-dad` всегда *ж. р.*: `la verd[[ad]]`, `la ciud[[ad]]`, `la libert[[ad]]`.
+" data-si="26">verdad</span><span class="s" data-tr="Через час они узнают правду." data-si="26">.</span></p>
+      <p><span class="w" data-tr="(я) могу" data-pos="глаг." data-lemma="poder" data-grammar="**puedo** — *presente*, 1 л. ед. ч., от **poder** («мочь»).
+
+*Чередование:* `p[[o]]der → p[[ue]]do` (o → ue).
+" data-si="27">Puedo</span> <span class="w" data-tr="сказать" data-pos="глаг." data-lemma="decir" data-grammar="**decir** — *infinitivo*.
+
+Здесь после **puedo**: `puedo [[decir]]` = «могу сказать» (**poder** + инфинитив).
+" data-si="27">decir</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="27">la</span> <span class="w" data-tr="правда, истина" data-pos="сущ." data-lemma="la verdad" data-grammar="**la verdad** — сущ. *ж. р.*, ед. ч.
+
+Сущ. на `-dad` всегда *ж. р.*: `la verd[[ad]]`, `la ciud[[ad]]`, `la libert[[ad]]`.
+" data-si="27">verdad</span> <span class="w" data-tr="сегодня" data-pos="нар." data-lemma="hoy" data-grammar="" data-si="27">hoy</span><span class="s" data-tr="Я могу сказать правду сегодня." data-si="27">.</span> <span class="w" data-tr="или" data-pos="союз" data-lemma="o" data-grammar="" data-si="28">O</span> <span class="w" data-tr="(я) могу" data-pos="глаг." data-lemma="poder" data-grammar="**puedo** — *presente*, 1 л. ед. ч., от **poder** («мочь»).
+
+*Чередование:* `p[[o]]der → p[[ue]]do` (o → ue).
+" data-si="28">puedo</span> <span class="w" data-tr="закрыть" data-pos="глаг." data-lemma="cerrar" data-grammar="**cerrar** — инфинитив, «закрыть».
+
+В спряжении корень меняется `e → ie`: `c[[ie]]rra` («закрывает»), но в инфинитиве — `c[[e]]rrar`.
+" data-si="28">cerrar</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="28">el</span> <span class="w" data-tr="место, объект" data-pos="сущ." data-lemma="el sitio" data-grammar="" data-si="28">sitio</span> <span class="w" data-tr="по, через, из-за" data-pos="предл." data-lemma="" data-grammar="" data-si="28">por</span> «<span class="w" data-tr="проблемы" data-pos="сущ." data-lemma="el problema" data-grammar="**problemas** — мн. ч. от **el problema**.
+
+*Исключение:* оканчивается на `-a`, но мужского рода (как **el día**, **el síntoma**).
+" data-si="28">problemas</span> <span class="w" data-tr="технические" data-pos="прил." data-lemma="técnico" data-grammar="**técnicos** — *м. р., мн. ч.* от **técnico**, согласуется с **problemas** (м. р.).
+
+`técnico → técnicos`.
+" data-si="28">técnicos</span>»<span class="s" data-tr="Или могу закрыть объект из-за «технических проблем»." data-si="28">.</span></p>
+
+      <h2><em><span class="w" data-tr="четверг" data-pos="сущ." data-lemma="el jueves" data-grammar="**el jueves** — *м. р.*, форма одинакова в ед. и мн. ч. (**los jueves**).
+
+Дни недели в испанском пишутся со строчной буквы.
+" data-si="29">Jueves</span>, <span class="w" data-tr="девять" data-pos="числ." data-lemma="nueve" data-grammar="" data-si="29">09</span>:<span class="w" data-tr="ноль" data-pos="числ." data-lemma="cero" data-grammar="" data-si="29">00</span></em></h2>
+      <p><span class="w" data-tr="(артикль м. р., мн. ч.); их" data-pos="арт." data-lemma="" data-grammar="" data-si="29">Los</span> <span class="w" data-tr="учёные" data-pos="сущ." data-lemma="el científico" data-grammar="" data-si="29">científicos</span> <span class="w" data-tr="прибывают" data-pos="глаг." data-lemma="llegar" data-grammar="**llegan** — *presente*, 3 л. мн. ч.
+
+`lleg·[[ar]]` → `lleg·[[an]]`
+" data-si="29">llegan</span><span class="s" data-tr="— Четверг, 09:00 — Учёные приезжают." data-si="29">.</span> <span class="w" data-tr="не, нет" data-pos="нар." data-lemma="" data-grammar="" data-si="30">No</span> <span class="w" data-tr="(я) говорю" data-pos="глаг." data-lemma="decir" data-grammar="**digo** — *presente*, 1 л. ед. ч., неправильный, от **decir**.
+" data-si="30">digo</span> <span class="w" data-tr="ничто, ничего" data-pos="мест." data-lemma="" data-grammar="" data-si="30">nada</span><span class="s" data-tr="Я ничего не говорю." data-si="30">.</span> <span class="w" data-tr="только; один" data-pos="нар." data-lemma="" data-grammar="**solo** — два употребления: «только» (`solo yo` = «только я») и «один, в одиночестве» (`estoy solo` = «я один»).
+" data-si="31">Solo</span> <span class="w" data-tr="им (косв. дополнение)" data-pos="мест." data-lemma="les" data-grammar="**les** — местоим. косв. доп., 3 л. мн. ч. (&quot;им&quot;).
+
+Здесь: `no [[les]] cuenta` = &quot;не рассказывает [[им]]&quot; (членам экипажа).
+" data-si="31">les</span> <span class="w" data-tr="(я) даю" data-pos="глаг." data-lemma="dar" data-grammar="**doy** — *presente*, 1 л. ед. ч., неправильный, от **dar**.
+" data-si="31">doy</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="31">la</span> <span class="w" data-tr="письмо" data-pos="сущ." data-lemma="la carta" data-grammar="" data-si="31">carta</span><span class="s" data-tr="Я просто отдаю им письмо." data-si="31">.</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="32">La</span> <span class="w" data-tr="учёная (ж.)" data-pos="сущ." data-lemma="la científica" data-grammar="" data-si="32">científica</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="32">la</span> <span class="w" data-tr="(он) читает" data-pos="глаг." data-lemma="leer" data-grammar="**lee** — *presente*, 3 л. ед. ч., от **leer**.
+
+`le·[[er]]` → `le·[[e]]`.
+" data-si="32">lee</span> <span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="32">y</span> <span class="w" data-tr="(он) улыбается" data-pos="глаг." data-lemma="sonreír" data-grammar="**sonríe** — *presente*, 3 л. ед. ч., от **sonreír** («улыбаться»).
+
+*Чередование:* `sonr[[e]]ír → sonr[[í]]e` (e → í, под ударением).
+" data-si="32">sonríe</span><span class="s" data-tr="Учёная читает его и улыбается." data-si="32">.</span></p>
+      <p class="dialogue">—<span class="w" data-tr="уже" data-pos="нар." data-lemma="" data-grammar="" data-si="33">Ya</span> <span class="w" data-tr="его (его/это — мест.)" data-pos="мест." data-lemma="" data-grammar="**lo** — прямое дополнение, м. р. ед. ч. «его/это».
+
+Стоит перед глаголом: **lo guarda** «(она) его хранит».
+" data-si="33">lo</span> <span class="w" data-tr="(мы) знаем" data-pos="глаг." data-lemma="saber" data-grammar="**sabemos** — *presente*, 1 л. мн. ч., от **saber** (&quot;знать&quot;).
+
+Форма **nosotros** правильная: `sab·[[er]]` → `sab·[[emos]]`. (1 л. ед. ч. неправильная: **sé**.)
+" data-si="33">sabemos</span> —<span class="w" data-tr="(он/она) говорит, произносит" data-pos="глаг." data-lemma="decir" data-grammar="**dice** — *presente*, 3 л. ед. ч., от **decir** («говорить, сказать»).
+
+*Неправильный:* `d[[i]]go · d[[i]]ces · d[[i]]ce …`.
+" data-si="33">dice</span>—<span class="s" data-tr="— Мы уже знаем, — говорит она." data-si="33">.</span> <span class="w" data-tr="(мы) приходим, приезжаем" data-pos="глаг." data-lemma="venir" data-grammar="**venimos** — *presente*, 1 л. мн. ч., от **venir** (&quot;приходить&quot;).
+
+Форма **nosotros** правильная: `ven·[[ir]]` → `ven·[[imos]]`. (В других лицах корень меняется: `vengo · vienes · viene`.)
+" data-si="34">Venimos</span> <span class="w" data-tr="каждый" data-pos="опр." data-lemma="cada" data-grammar="" data-si="34">cada</span> <span class="w" data-tr="десять" data-pos="числ." data-lemma="diez" data-grammar="" data-si="34">diez</span> <span class="w" data-tr="годы, лет" data-pos="сущ." data-lemma="el año" data-grammar="" data-si="34">años</span><span class="s" data-tr="Мы приезжаем каждые десять лет." data-si="34">.</span> <span class="w" data-tr="(мы) измеряем" data-pos="глаг." data-lemma="medir" data-grammar="**medimos** — *presente*, 1 л. мн. ч., от **medir** (&quot;измерять&quot;).
+
+В форме **nosotros** корень не меняется: `m·edir` → `m·edimos`. (В других лицах: `mido · mides · mide` — e → i.)
+" data-si="35">Medimos</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="35">el</span> <span class="w" data-tr="пыль" data-pos="сущ." data-lemma="el polvo" data-grammar="" data-si="35">polvo</span>, <span class="w" data-tr="(мы) пишем" data-pos="глаг." data-lemma="escribir" data-grammar="**escribimos** — *presente*, 1 л. мн. ч., от **escribir** (&quot;писать&quot;).
+
+Правильный на `-ir`: `escrib·[[ir]]` → `escrib·[[imos]]`.
+" data-si="35">escribimos</span> «<span class="w" data-tr="всё; весь" data-pos="мест." data-lemma="todo" data-grammar="" data-si="35">todo</span> <span class="w" data-tr="хорошо" data-pos="нар." data-lemma="bien" data-grammar="" data-si="35">bien</span>» <span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="35">y</span> <span class="w" data-tr="(мы) возвращаемся" data-pos="глаг." data-lemma="volver" data-grammar="**volvemos** — *presente*, 1 л. мн. ч., от **volver** (&quot;возвращаться&quot;).
+
+В форме **nosotros** чередования нет: `volv·[[er]]` → `volv·[[emos]]`. (В других лицах: `vuelvo · vuelves · vuelve` — o → ue.)
+
+**volver a casa** — «вернуться домой».
+" data-si="35">volvemos</span> <span class="w" data-tr="домой" data-pos="нар." data-lemma="" data-grammar="**a casa** — «домой» (направление), без артикля.
+
+Сравни: **en casa** — «дома» (место).
+" data-si="35">a casa</span><span class="s" data-tr="Мы измеряем пыль, пишем «всё в порядке» и возвращаемся домой." data-si="35">.</span></p>
+      <p class="dialogue">—¿<span class="w" data-tr="и" data-pos="союз" data-lemma="" data-grammar="" data-si="36">Y</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="36">la</span> <span class="w" data-tr="правда, истина" data-pos="сущ." data-lemma="la verdad" data-grammar="**la verdad** — сущ. *ж. р.*, ед. ч.
+
+Сущ. на `-dad` всегда *ж. р.*: `la verd[[ad]]`, `la ciud[[ad]]`, `la libert[[ad]]`.
+" data-si="36">verdad</span><span class="s" data-tr="— А правда?" data-si="36">?</span></p>
+      <p><span class="w" data-tr="она" data-pos="мест." data-lemma="" data-grammar="" data-si="37">Ella</span> <span class="w" data-tr="(он) смотрит" data-pos="глаг." data-lemma="mirar" data-grammar="**mira** — *presente*, 3 л. ед. ч., от **mirar**.
+
+`mir·[[ar]]` → `mir·[[a]]`.
+" data-si="37">mira</span> <span class="w" data-tr="по, через, из-за" data-pos="предл." data-lemma="" data-grammar="" data-si="37">por</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="37">la</span> <span class="w" data-tr="окно" data-pos="сущ." data-lemma="la ventana" data-grammar="" data-si="37">ventana</span><span class="s" data-tr="Она смотрит в окно." data-si="37">.</span> <span class="w" data-tr="снаружи, наружу" data-pos="нар." data-lemma="" data-grammar="" data-si="38">Afuera</span>, <span class="w" data-tr="(неопр. артикль м. р.); один" data-pos="арт." data-lemma="" data-grammar="" data-si="38">un</span> <span class="w" data-tr="мальчик, ребёнок" data-pos="сущ." data-lemma="el niño" data-grammar="" data-si="38">niño</span> <span class="w" data-tr="(она) кладёт, ставит" data-pos="глаг." data-lemma="poner" data-grammar="**pone** — *presente*, 3 л. ед. ч., от **poner**.
+
+`pon·[[e]]` (1 л. неправ.: `pongo`).
+" data-si="38">pone</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="38">la</span> <span class="w" data-tr="рука (кисть)" data-pos="сущ." data-lemma="la mano" data-grammar="**la mano** — сущ. *ж. р.*, хотя оканчивается на `-o`.
+" data-si="38">mano</span> <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="38">en</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="38">el</span> <span class="w" data-tr="стекло" data-pos="сущ." data-lemma="el vidrio" data-grammar="" data-si="38">vidrio</span>, <span class="w" data-tr="на, поверх" data-pos="предл." data-lemma="" data-grammar="" data-si="38">sobre</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="38">la</span> <span class="w" data-tr="след (отпечаток)" data-pos="сущ." data-lemma="la huella" data-grammar="" data-si="38">huella</span><span class="s" data-tr="Снаружи мальчик кладёт руку на стекло, над следом." data-si="38">.</span> <span class="w" data-tr="его, её, их (притяж.)" data-pos="опр." data-lemma="" data-grammar="" data-si="39">Su</span> <span class="w" data-tr="отец" data-pos="сущ." data-lemma="el padre" data-grammar="**su padre** — «его отец». Мн. ч. **los padres** = «родители».
+" data-si="39">padre</span> <span class="w" data-tr="(он/она) достаёт; делает (фото)" data-pos="глаг." data-lemma="sacar" data-grammar="**saca** — *presente*, 3 л. ед. ч., от **sacar** (&quot;вытаскивать&quot;).
+
+`sac·[[ar]]` → `sac·[[a]]`.
+
+**sacar una foto** — «сфотографировать» (дословно «вытащить фото»).
+" data-si="39">saca</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="39">una</span> <span class="w" data-tr="фотография" data-pos="сущ." data-lemma="la foto" data-grammar="**la foto** — сущ. *ж. р.*, ед. ч.
+
+*Исключение:* оканчивается на `-o`, но женского рода (сокращение от **la fotografía**).
+" data-si="39">foto</span><span class="s" data-tr="Его отец делает фото." data-si="39">.</span></p>
+      <p class="dialogue">—<span class="w" data-tr="(артикль м. р., мн. ч.); их" data-pos="арт." data-lemma="" data-grammar="" data-si="40">Los</span> <span class="w" data-tr="туристы" data-pos="сущ." data-lemma="el turista" data-grammar="**turistas** — мн. ч. от **turista**. Слово оканчивается на `-a`, но одно для м. и ж. р.: `el turista`, `la turista`.
+" data-si="40">turistas</span> <span class="w" data-tr="(они) находятся, являются" data-pos="глаг." data-lemma="estar" data-grammar="**están** — *presente*, 3 л. мн. ч., от **estar** (неправильный).
+
+`est·[[án]]`. О состоянии: `están débiles` = «они слабы (сейчас)».
+" data-si="40">están</span> <span class="w" data-tr="довольные" data-pos="прил." data-lemma="contento" data-grammar="**contentos** — *м. р., мн. ч.* от **contento** («довольный»). Согласуется с **los dos**.
+" data-si="40">contentos</span> —<span class="w" data-tr="(он/она) говорит, произносит" data-pos="глаг." data-lemma="decir" data-grammar="**dice** — *presente*, 3 л. ед. ч., от **decir** («говорить, сказать»).
+
+*Неправильный:* `d[[i]]go · d[[i]]ces · d[[i]]ce …`.
+" data-si="40">dice</span><span class="s" data-tr="— Туристы довольны, — говорит она." data-si="40">.</span></p>
+      <p class="last"><span class="w" data-tr="та, эта" data-pos="опр." data-lemma="ese" data-grammar="" data-si="41">Esa</span> <span class="w" data-tr="ночь" data-pos="сущ." data-lemma="la noche" data-grammar="" data-si="41">noche</span> <span class="w" data-tr="(я) пишу" data-pos="глаг." data-lemma="escribir" data-grammar="" data-si="41">escribo</span> <span class="w" data-tr="(неопр. артикль ж. р.); одна" data-pos="арт." data-lemma="" data-grammar="" data-si="41">una</span> <span class="w" data-tr="письмо" data-pos="сущ." data-lemma="la carta" data-grammar="" data-si="41">carta</span> <span class="w" data-tr="новая" data-pos="прил." data-lemma="nuevo" data-grammar="**nueva** — *ж. р., ед. ч.* от **nuevo** (&quot;новый&quot;).
+
+В тексте: `ropa [[nueva]]` (&quot;новая одежда&quot;) — согласование с **ropa** (ж. р.). Также входит в имя собственное **Nueva Andalucía**.
+" data-si="41">nueva</span><span class="s" data-tr="В ту ночь я пишу новое письмо." data-si="41">.</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="42">La</span> <span class="w" data-tr="(я) кладу, ставлю" data-pos="глаг." data-lemma="poner" data-grammar="**pongo** — *presente*, 1 л. ед. ч., от **poner** («класть, ставить»).
+
+*Неправильный:* в 1 л. ед. добавляется [[g]]: `pon·[[go]]`. Остальные формы: `pones · pone · ponemos · ponéis · ponen`.
+
+`La pongo` — **la** («её») относится к **botella** и стоит перед глаголом.
+" data-si="42">pongo</span> <span class="w" data-tr="в, на" data-pos="предл." data-lemma="" data-grammar="" data-si="42">en</span> <span class="w" data-tr="(артикль м. р.)" data-pos="арт." data-lemma="" data-grammar="" data-si="42">el</span> <span class="w" data-tr="письменный стол" data-pos="сущ." data-lemma="el escritorio" data-grammar="" data-si="42">escritorio</span>, <span class="w" data-tr="для" data-pos="предл." data-lemma="para" data-grammar="**para** — предлог «для»: `Para él` = «для него» («по его мнению»).
+
+Не путай с формой глагола **parar** («останавливать») — пишется так же.
+" data-si="42">para</span> <span class="w" data-tr="(артикль ж. р.); её" data-pos="арт." data-lemma="" data-grammar="Два значения: **la** как артикль ж. р. (`la nave` — «корабль») и **la** как объектное местоимение «её» (`la voy a repetir` — «я её повторю»).
+" data-si="42">la</span> <span class="w" data-tr="следующая; ближайшая" data-pos="прил." data-lemma="próximo" data-grammar="**próxima** — ж. р. ед. ч. от **próximo** (&quot;следующий; близкий&quot;).
+" data-si="42">próxima</span> <span class="w" data-tr="хранительница, консерватор (ж.)" data-pos="сущ." data-lemma="la conservadora" data-grammar="" data-si="42">conservadora</span><span class="s" data-tr="Кладу его в письменный стол, для следующей хранительницы." data-si="42">.</span></p>
+    </article>
+
+    <div class="next-sleeve" aria-hidden="true">
+      <span><b>Doc. adjunto B</b></span>
+      <span>para la próxima conservadora</span>
+    </div>
+
+    <div data-new-words class="nw">
+  <summary>Palabras nuevas (27)</summary>
+  <ol>
+      <li class="nw-item"><a href="../../vocabulario.html#la-bota"><span class="nw-lemma">la bota</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">сапог, ботинок</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-camino"><span class="nw-lemma">el camino</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">дорога, путь</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#la-cientifica"><span class="nw-lemma">la científica</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">учёная (ж.)</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-cientifico"><span class="nw-lemma">el científico</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">учёные</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#la-conservadora"><span class="nw-lemma">la conservadora</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">хранительница, консерватор (ж.)</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#debajo"><span class="nw-lemma">debajo</span> <span class="nw-pos">нар.</span> <span class="nw-tr">внизу, под</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-escaner"><span class="nw-lemma">el escáner</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">сканер</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-escritorio"><span class="nw-lemma">el escritorio</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">письменный стол</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#la-huella"><span class="nw-lemma">la huella</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">след (отпечаток)</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#irene"><span class="nw-lemma">irene</span> <span class="nw-pos">имя</span> <span class="nw-tr">Ирена — имя героини</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#irene-vidal"><span class="nw-lemma">Irene Vidal</span> <span class="nw-pos">имя</span> <span class="nw-tr">Ирена Видаль — героиня рассказа</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-jueves"><span class="nw-lemma">el jueves</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">четверг</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#lo-siento"><span class="nw-lemma">lo siento</span> <span class="nw-pos">идиома</span> <span class="nw-tr">мне жаль, извините</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-lunes"><span class="nw-lemma">el lunes</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">понедельник</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#marzo"><span class="nw-lemma">marzo</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">март</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-miercoles"><span class="nw-lemma">el miércoles</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">среда</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-museo"><span class="nw-lemma">el museo</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">музей</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#olmedo"><span class="nw-lemma">olmedo</span> <span class="nw-pos">имя</span> <span class="nw-tr">Ольмедо — фамилия</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#original"><span class="nw-lemma">original</span> <span class="nw-pos">прил.</span> <span class="nw-tr">оригинальный, подлинный</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#por-encima-de"><span class="nw-lemma">por encima de</span> <span class="nw-pos">предл.</span> <span class="nw-tr">поверх, над</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-sitio"><span class="nw-lemma">el sitio</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">место, объект</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#sitio-historico-tranquilidad"><span class="nw-lemma">Sitio Histórico Tranquilidad</span> <span class="nw-pos">имя</span> <span class="nw-tr">«Исторический объект Спокойствие» — место посадки на Луне</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-traje"><span class="nw-lemma">el traje</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">(скафандр) костюм</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#la-tranquilidad"><span class="nw-lemma">la tranquilidad</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">спокойствие</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-turista"><span class="nw-lemma">el turista</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">туристы</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#el-vehiculo"><span class="nw-lemma">el vehículo</span> <span class="nw-pos">сущ.</span> <span class="nw-tr">транспортное средство</span></a></li>
+      <li class="nw-item"><a href="../../vocabulario.html#vidal"><span class="nw-lemma">vidal</span> <span class="nw-pos">имя</span> <span class="nw-tr">Видаль — фамилия</span></a></li>
+  </ol>
+</div>
+
+    <footer class="sig">
+      <span>Hoja 29 · A1 · 291 palabras</span>
+      <span>Archivo del sitio · 2026-12-14</span>
+    </footer>
+  </main>
+
+</div>
+
+<script data-popup>
+window.__leeSentences = [{"tr": "ИСТОРИЧЕСКИЙ ОБЪЕКТ «СПОКОЙСТВИЕ» — ЛУНА. Здесь, в 1969 году, человек впервые прошёл по другому миру.", "note": ""}, {"tr": "Пожалуйста, не сходите с дороги.", "note": ""}, {"tr": "— Понедельник, 06:00 — Меня зовут Ирена Видаль, я хранительница.", "note": ""}, {"tr": "Моя работа — беречь один след.", "note": ""}, {"tr": "Это след от ботинка в серой пыли, под стеклом.", "note": ""}, {"tr": "Каждый год приезжают сто тысяч туристов.", "note": ""}, {"tr": "Они смотрят на след, делают фото и уходят.", "note": ""}, {"tr": "Некоторые плачут.", "note": ""}, {"tr": "На Луне нет ни ветра, ни дождя.", "note": ""}, {"tr": "След может сохраняться миллион лет.", "note": ""}, {"tr": "Так говорят книги.", "note": ""}, {"tr": "— Вторник, 14:00 — Господин Ольмедо берёг след сорок лет.", "note": ""}, {"tr": "Он умер в марте.", "note": ""}, {"tr": "Сегодня я впервые открываю его письменный стол.", "note": ""}, {"tr": "Внутри лежит письмо с моим именем.", "note": ""}, {"tr": "«Ирена: пятьдесят лет назад, одной ночью, туристический аппарат сошёл с дороги.", "note": ""}, {"tr": "Он проехал по следу.", "note": ""}, {"tr": "Настоящего следа больше нет.", "note": ""}, {"tr": "Я сделал другой старым ботинком из музея.", "note": ""}, {"tr": "Мне жаль.", "note": ""}, {"tr": "— Ольмедо» — Среда, 10:00 — Я читаю письмо десять раз.", "note": ""}, {"tr": "Потом надеваю скафандр, выхожу и смотрю на след.", "note": ""}, {"tr": "Он идеальный.", "note": ""}, {"tr": "Он поддельный.", "note": ""}, {"tr": "Завтра с Земли приезжают двое учёных с новым сканером.", "note": ""}, {"tr": "Они будут изучать пыль следа.", "note": ""}, {"tr": "Через час они узнают правду.", "note": ""}, {"tr": "Я могу сказать правду сегодня.", "note": ""}, {"tr": "Или могу закрыть объект из-за «технических проблем».", "note": ""}, {"tr": "— Четверг, 09:00 — Учёные приезжают.", "note": ""}, {"tr": "Я ничего не говорю.", "note": ""}, {"tr": "Я просто отдаю им письмо.", "note": ""}, {"tr": "Учёная читает его и улыбается.", "note": ""}, {"tr": "— Мы уже знаем, — говорит она.", "note": ""}, {"tr": "Мы приезжаем каждые десять лет.", "note": ""}, {"tr": "Мы измеряем пыль, пишем «всё в порядке» и возвращаемся домой.", "note": ""}, {"tr": "— А правда?", "note": ""}, {"tr": "Она смотрит в окно.", "note": ""}, {"tr": "Снаружи мальчик кладёт руку на стекло, над следом.", "note": ""}, {"tr": "Его отец делает фото.", "note": ""}, {"tr": "— Туристы довольны, — говорит она.", "note": ""}, {"tr": "В ту ночь я пишу новое письмо.", "note": ""}, {"tr": "Кладу его в письменный стол, для следующей хранительницы.", "note": ""}];
+(function(){
+  var pop = null, active = null, hovered = null, isTouch = false, hlEls = [];
+  var sentences = window.__leeSentences || [];
+  function ensurePop(){
+    if (pop) return pop;
+    pop = document.createElement('div');
+    pop.className = 'pop';
+    document.body.appendChild(pop);
+    return pop;
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function dictKey(lemma){
+    return lemma.replace(/^(el |la |los |las |un |una |unos |unas )/i,'').trim();
+  }
+  function mdToHtml(md){
+    if(!md) return '';
+    var s = md.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return s.split(/\n\n+/).map(function(p){
+      p = p.replace(/`([^`]+)`/g, function(_, c){
+        return '<code>' + c.replace(/\[\[([^\]]+)\]\]/g, '<u>$1</u>') + '</code>';
+      });
+      p = p.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      p = p.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+      p = p.replace(/\[\[([^\]]+)\]\]/g, '<u>$1</u>');
+      return '<p>' + p + '</p>';
+    }).join('');
+  }
+  function sentenceHtml(tr, note){
+    return '<div class="s-label">traducción</div>' +
+      '<div class="s-tr">'+escapeHtml(tr)+'</div>' +
+      (note ? '<div class="g-block s-note">'+mdToHtml(note)+'</div>' : '');
+  }
+  function clearHl(){
+    for (var i=0;i<hlEls.length;i++) hlEls[i].classList.remove('hl');
+    hlEls = [];
+  }
+  function setHl(els){
+    clearHl();
+    for (var i=0;i<els.length;i++) els[i].classList.add('hl');
+    hlEls = els;
+  }
+  // forceSentence: true when Shift is held — render any word as its full-sentence popup.
+  function show(el, forceSentence){
+    var p = ensurePop();
+    var asSentence = el.classList.contains('s') || (forceSentence && el.classList.contains('w'));
+    if (asSentence){
+      var str = '', snote = '';
+      if (el.classList.contains('s')){ str = el.dataset.tr || ''; snote = el.dataset.note || ''; }
+      else { var s = sentences[+el.dataset.si] || {}; str = s.tr || ''; snote = s.note || ''; }
+      p.classList.add('sentence');
+      p.classList.remove('idiom');
+      p.classList.toggle('has-grammar', !!snote);
+      p.innerHTML = sentenceHtml(str, snote);
+    } else {
+      p.classList.remove('sentence');
+      var tr = el.dataset.tr || '', pos = el.dataset.pos || '', lemma = el.dataset.lemma || '', grammar = el.dataset.grammar || '';
+      var rawParts = el.dataset.parts || '', literal = el.dataset.literal || '';
+      var isIdiom = !!rawParts || !!literal || pos === 'идиома';
+      var displayLemma = lemma || el.textContent;
+      var linkHtml = lemma
+        ? '<a class="link" href="https://www.spanishdict.com/translate/' + encodeURIComponent(dictKey(lemma)) + '" target="_blank" rel="noopener">SpanishDict ↗</a>'
+        : '';
+      var breakdownHtml = '';
+      if (rawParts){
+        try {
+          var arr = JSON.parse(rawParts);
+          if (arr && arr.length){
+            breakdownHtml = '<div class="breakdown">' + arr.map(function(it){
+              return '<div class="bd-row"><span class="bd-w">'+escapeHtml(it.w)+'</span>'+
+                     '<span class="bd-tr">'+escapeHtml(it.tr)+'</span></div>';
+            }).join('') + '</div>';
+          }
+        } catch(_){}
+      }
+      var literalHtml = literal ? '<div class="literal"><span class="lit-label">досл.</span> '+escapeHtml(literal)+'</div>' : '';
+      var grammarHtml = grammar ? '<div class="g-block">'+mdToHtml(grammar)+'</div>' : '';
+      p.classList.toggle('has-grammar', !!grammar || !!breakdownHtml || !!literal);
+      p.classList.toggle('idiom', isIdiom);
+      p.innerHTML =
+        '<div class="lemma">'+escapeHtml(displayLemma)+'</div>' +
+        (pos ? '<div class="pos">'+escapeHtml(pos)+'</div>' : '') +
+        '<div class="tr">'+escapeHtml(tr)+'</div>' +
+        breakdownHtml + literalHtml + grammarHtml + linkHtml;
+    }
+    p.classList.add('show');
+    position(p, el);
+    if (active && active!==el) active.classList.remove('active');
+    el.classList.add('active');
+    active = el;
+    // Scope highlight: whole sentence (all spans sharing data-si) or whole idiom span.
+    if (asSentence){
+      var si = el.dataset.si;
+      var set = si != null
+        ? Array.prototype.slice.call(document.querySelectorAll('.w[data-si="'+si+'"], .s[data-si="'+si+'"]'))
+        : [];
+      setHl(set.length ? set : [el]);
+    } else if (isIdiom){
+      setHl([el]);
+    } else {
+      clearHl();
+    }
+  }
+  function hide(){
+    hovered = null;
+    clearHl();
+    if (!pop) return;
+    pop.classList.remove('show');
+    if (active){ active.classList.remove('active'); active = null; }
+  }
+  function position(p, el){
+    var r = el.getBoundingClientRect();
+    var ph = p.offsetHeight || 120, pw = p.offsetWidth || 220;
+    var top = window.scrollY + r.top - ph - 12, below = false;
+    if (top < window.scrollY + 8){ top = window.scrollY + r.bottom + 12; below = true; }
+    var left = window.scrollX + r.left - 10;
+    if (left + pw > window.scrollX + window.innerWidth - 12) left = window.scrollX + window.innerWidth - pw - 12;
+    if (left < window.scrollX + 8) left = window.scrollX + 8;
+    // top/left are document coordinates. The popup is positioned relative to its
+    // offsetParent (e.g. a position:relative <body> shifted down by a child's
+    // margin), whose origin may differ from the document origin — subtract it so
+    // the popup lands on the correct side of the word instead of over it.
+    var host = p.offsetParent;
+    if (host){
+      var hr = host.getBoundingClientRect(), cs = getComputedStyle(host);
+      top -= hr.top + window.scrollY + (parseFloat(cs.borderTopWidth) || 0);
+      left -= hr.left + window.scrollX + (parseFloat(cs.borderLeftWidth) || 0);
+    }
+    p.style.top = top + 'px';
+    p.style.left = left + 'px';
+    p.classList.toggle('below', below);
+  }
+  document.addEventListener('mouseover', function(e){
+    if (isTouch) return;
+    var el = e.target.closest('.w, .s');
+    if (el){ hovered = el; show(el, e.shiftKey); }
+  });
+  document.addEventListener('mouseout', function(e){
+    if (isTouch) return;
+    var el = e.target.closest('.w, .s');
+    if (!el) return;
+    var to = e.relatedTarget;
+    if (to && to.closest && (to.closest('.w, .s') === el || to.closest('.pop'))) return;
+    hide();
+  });
+  // Holding Shift turns any word popup into its full-sentence popup; releasing reverts.
+  function onShift(e){
+    if (e.key !== 'Shift' || !hovered) return;
+    if (hovered.classList.contains('w')) show(hovered, e.shiftKey);
+  }
+  document.addEventListener('keydown', onShift);
+  document.addEventListener('keyup', onShift);
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('.w, .s'), onPop = e.target.closest('.pop');
+    if (el){ if (active === el) hide(); else { hovered = el; show(el, e.shiftKey); } }
+    else if (!onPop) hide();
+  });
+  document.addEventListener('touchstart', function(){ isTouch = true; }, {passive:true});
+  window.addEventListener('scroll', function(){ if (active && pop) position(pop, active); }, {passive:true});
+  window.addEventListener('resize', function(){ if (active && pop) position(pop, active); });
+
+  // Reading progress hairline — appended to body, width tracks scroll percentage.
+  var bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+  function updateProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // Vocabulario deep-link: #hl=<urlencoded lemma> highlights and scrolls to the first
+  // matching word/expression span. Matches data-lemma case-insensitively; when a span
+  // carries no data-lemma (proper nouns and lemma-less idioms render it empty on
+  // purpose — see render SKILL.md), falls back to comparing its visible text instead.
+  try {
+    if (location.hash.indexOf('#hl=') === 0) {
+      var hlTarget = decodeURIComponent(location.hash.slice(4)).toLowerCase();
+      if (hlTarget) {
+        var hlAll = document.querySelectorAll('.w');
+        var hlMatches = [];
+        for (var hi = 0; hi < hlAll.length; hi++) {
+          var hlEl = hlAll[hi];
+          var hlLemma = (hlEl.dataset.lemma || '').toLowerCase();
+          var hlHit = hlLemma ? hlLemma === hlTarget : (hlEl.textContent || '').trim().toLowerCase() === hlTarget;
+          if (hlHit) hlMatches.push(hlEl);
+        }
+        if (hlMatches.length) {
+          for (var hj = 0; hj < hlMatches.length; hj++) hlMatches[hj].classList.add('hl');
+          hlMatches[0].scrollIntoView({block: 'center'});
+        }
+      }
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

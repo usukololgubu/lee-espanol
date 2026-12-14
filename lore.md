@@ -25,6 +25,8 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Diego Ferrer** — life-support auditor ("el chico del aire"), Colonia Galileo, Ganymede — [#27](stories/27-uno-mas/story.md)
 - **Marta** — 81, Ganymede-born; officially dead since a year, lives hidden in closed módulo 9 — [#27](stories/27-uno-mas/story.md)
 - **Ramiro Paz** — water engineer from Ceres, counts the colony's water ration; first visit to Earth (Quito) — [#28](stories/28-agua-del-cielo/story.md)
+- **Irene Vidal** — conservator of the Sitio Histórico Tranquilidad on the Moon — [#29](stories/29-la-huella/story.md)
+- **el señor Olmedo** — her predecessor, guarded the bootprint 40 years, died in March; made the replacement print — [#29](stories/29-la-huella/story.md)
 - **Rosa Ibáñez / Pablo Ruiz** — neighbours in módulos 14 and 15, Colonia Olimpo; six years of the same water case — [#25](stories/25-un-litro/story.md)
 
 ## Locations
@@ -39,6 +41,7 @@ Every entry in the top-level lists links to each story where that entity appears
 - **Colonia Olimpo** — small Martian colony at the foot of Olympus Mons, with its own court — [#25](stories/25-un-litro/story.md)
 - **Base Quito / Ascensor Ecuador** — ground station of the 36,000 km space elevator near Quito, Earth; first story set on Earth — [#26](stories/26-tres-por-ciento/story.md), [#28](stories/28-agua-del-cielo/story.md)
 - **Colonia Galileo** — colony of 212 on Ganymede, Jupiter system; old modules closed for a decade; rule: at 80 everyone returns to Earth — [#27](stories/27-uno-mas/story.md)
+- **Sitio Histórico Tranquilidad** — the 1969 Moon landing site, now a museum; the first bootprint under glass, 100,000 tourists a year; first story set on the Moon — [#29](stories/29-la-huella/story.md)
 - **Faro Vesta-7** — relay beacon on an asteroid in the abandoned old shipping corridor between Ceres and Júpiter — [#12](stories/12-el-faro-apagado/story.md), [#23](stories/23-el-faro-que-no-se-apago/story.md)
 
 ## Ships
@@ -224,3 +227,8 @@ Each block below was written by the `story` skill at story-creation time. New bl
 - Locations: Quito (the city itself, in the rain)
 - Terms: doce litros al día (Ceres water ration per person; water is ice dug from rock, heated, cleaned and counted); cada kilo cuesta mucho dinero (elevator freight is paid by mass); tres meses (Earth→Ceres trip)
 - Reappears: Base Quito / Ascensor Ecuador (#26 — now seen from a passenger's side); Ceres (the colony's home, offstage)
+
+### #29 — la-huella
+- Characters: Irene Vidal (conservator of the lunar historic site, first-person dated entries); el señor Olmedo (previous conservator, 40 years, died in March; left her a letter); la científica (one of two scientists from Earth with a new scanner)
+- Locations: Sitio Histórico Tranquilidad (Moon, the 1969 landing site; the bootprint under glass, a visitor path, 100,000 tourists a year)
+- Terms: la huella (the famous bootprint — a replacement Olmedo made with an old museum boot after a tourist vehicle left the path and drove over the original fifty years ago); the scientists' ten-yearly survey that always writes «todo bien»
